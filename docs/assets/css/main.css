@@ -4,14 +4,14 @@
    · 全站一个结构 .row：左边一条窄栏放标签（栏目名、年份、目录），右边放内容。
    · 正文一款字体 B612（空客座舱屏幕字体），代码用系统等宽字体。
      圆括号由 Verdana 补，原因见 tools/fetch_fonts.py。
-   · 链接就是蓝色下划线，访问过变紫。颜色只用来表示「可以点」。
+   · 链接是紫色下划线。紫色是站主自己选的强调色，不要换。颜色只用来表示「可以点」。
    · 直角，没有阴影、渐变、毛玻璃、入场动效；hover 只加粗下划线。
    改配色只改下面的 token，不要在组件里写死颜色。 */
 
 :root {
   --bg: #fff;  --ink: #111;  --dim: #595959;
   --line: #ccc;  --fill: #f3f3f3;
-  --link: #0a3fc4;  --visited: #551a8b;
+  --accent: #6a3da8;
   --sans: "B612", Verdana, "DejaVu Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
   --side: 10.5rem;  --gap: 2rem;  --text: 41rem;
@@ -21,14 +21,14 @@
   :root:not([data-theme="light"]) {
     --bg: #171717;  --ink: #e6e6e6;  --dim: #a3a3a3;
     --line: #404040;  --fill: #232323;
-    --link: #8ab4f8;  --visited: #c3a3f2;
+    --accent: #b79bf0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #171717;  --ink: #e6e6e6;  --dim: #a3a3a3;
   --line: #404040;  --fill: #232323;
-  --link: #8ab4f8;  --visited: #c3a3f2;
+  --accent: #b79bf0;
   color-scheme: dark;
 }
 
@@ -49,10 +49,9 @@ p { max-width: var(--text); }
 p + p { margin-top: .75rem; }
 img, video, canvas { display: block; max-width: 100%; height: auto; }
 
-a { color: var(--link); text-underline-offset: .15em; text-decoration-thickness: 1px; }
-a:visited { color: var(--visited); }
+a { color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 code, pre { font-family: var(--mono); }
 code { font-size: .95em; overflow-wrap: anywhere; }
@@ -78,7 +77,6 @@ button:hover { background: var(--fill); }
 .top__name a { color: inherit; text-decoration: none; }
 .top__name a:hover { text-decoration: underline; }
 .top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-.top nav a, .top nav a:visited { color: var(--link); }
 .top nav a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
 
 .foot {
@@ -133,7 +131,6 @@ button:hover { background: var(--fill); }
 
 .doc__nav { position: sticky; top: 1.75rem; align-self: start; font-size: .8125rem; line-height: 1.45; }
 .doc__nav ul { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: .5rem; }
-.doc__nav a:visited { color: var(--link); }
 .doc h1 + p { margin-top: .875rem; }
 .doc section { margin-top: 2.75rem; }
 .doc h2 { margin-bottom: .5rem; }
@@ -155,7 +152,7 @@ tr > :last-child { padding-right: 0; }
 
 .sw { display: inline-block; width: .6875rem; height: .6875rem; margin-right: .5rem; border: 1px solid var(--dim); }
 #bands tbody th { white-space: nowrap; }
-#bands button { border: 0; padding: 0; font-size: inherit; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+#bands button { border: 0; padding: 0; font-size: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
 #bands button:hover { background: none; text-decoration-thickness: 2px; }
 #bands button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: none; }
 .live__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .8125rem; }

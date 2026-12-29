@@ -40,7 +40,7 @@ IMG_DIR = ROOT / "assets" / "img"
 BG   = (255, 255, 255)
 INK  = (17, 17, 17)
 DIM  = (89, 89, 89)
-LINK = (10, 63, 196)
+ACCENT = (106, 61, 168)
 
 UA_TTF = "Mozilla/5.0"   # 裸 UA → Google 返回 ttf
 
@@ -98,17 +98,17 @@ def main() -> int:
             y += 52
     if url:
         d.rectangle([PAD, H - 170, W - PAD, H - 168], fill=INK)
-        d.text((PAD, H - 142), url, font=f_text, fill=LINK)
-        d.rectangle([PAD, H - 96, PAD + d.textlength(url, font=f_text), H - 94], fill=LINK)
+        d.text((PAD, H - 142), url, font=f_text, fill=ACCENT)
+        d.rectangle([PAD, H - 96, PAD + d.textlength(url, font=f_text), H - 94], fill=ACCENT)
 
     im.save(IMG_DIR / "og.png", optimize=True)
     print(f"✓ assets/img/og.png  {W}×{H}  "
           f"{(IMG_DIR / 'og.png').stat().st_size / 1024:.1f} KB")
 
-    # ---- apple-touch-icon.png：黑底白字首字母，和 favicon 一致 ----------
+    # ---- apple-touch-icon.png：强调色底白字首字母，和 favicon 一致 ----------
     S = 180
     initials = "".join(w[0] for w in name.split()[:2]).upper() or "?"
-    icon = Image.new("RGB", (S, S), INK)
+    icon = Image.new("RGB", (S, S), ACCENT)
     ImageDraw.Draw(icon).text((S / 2, S / 2), initials, font=ImageFont.truetype(bold, 76),
                               fill=BG, anchor="mm")
     icon.save(IMG_DIR / "apple-touch-icon.png", optimize=True)

@@ -24,7 +24,7 @@
 title = "Education"
 
   [[section.entry]]
-  when  = "Jul–Dec 2026"
+  when  = "Jul 2026 – Jan 2027"
   # 这一条用的是实验室标。想换成 Monash 校徽就改成 logos/monash.png
   logo  = "assets/img/logos/exertion-games-lab.png"
   what  = "Visiting Researcher, Exertion Games Lab"

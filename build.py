@@ -643,12 +643,12 @@ def render_404(site) -> str:
 
 
 def favicon_svg(site: dict) -> str:
-    """姓名首字母，黑底白字，直角。"""
+    """姓名首字母，强调色底白字，直角。颜色和 main.css 的 --accent 一致。"""
     initials = "".join(w[0] for w in site["name"].split()[:2]).upper() or "?"
     size = 30 if len(initials) > 1 else 38
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        '<rect width="64" height="64" fill="#111"/>'
+        '<rect width="64" height="64" fill="#6a3da8"/>'
         f'<text x="32" y="32" fill="#fff" text-anchor="middle" '
         f'dominant-baseline="central" font-family="Verdana,Arial,sans-serif" '
         f'font-size="{size}" font-weight="700">{e(initials)}</text>'
