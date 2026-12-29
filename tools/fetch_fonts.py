@@ -12,7 +12,7 @@
     assets/fonts/*.woff2    字体文件
     assets/css/fonts.css    @font-face 声明，由 build.py 引入
 
-重跑会覆盖。想换字体就改下面的 FAMILIES，重跑，再改 main.css 里的 --display/--sans。
+重跑会覆盖。想换字体就改下面的 FAMILIES，重跑，再改 main.css 里的 --sans/--mono。
 """
 
 from __future__ import annotations
@@ -34,12 +34,16 @@ CSS_OUT = ROOT / "assets" / "css" / "fonts.css"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 
-# 用字重区间请求，拿到的是可变字体：一个文件覆盖所有字重，比每个字重一个文件小得多
+# B612：空客为座舱屏幕委托设计的字体，前期做过屏幕可读性研究，OFL 授权。
+# 不是可变字体，每个字重 / 斜体各一个文件，只拉页面真正用到的。
 FAMILIES = [
-    "Schibsted Grotesk:wght@400..700",
-    "Figtree:wght@400..700",
-    "JetBrains Mono:wght@400..500",
+    "B612:ital,wght@0,400;0,700;1,400",
 ]
+
+# B612 的圆括号画得很方，正文字号下和方括号分不清（「(2026)」会读成「[2026]」）。
+# 把 U+0028–0029 从字符范围里挖掉，浏览器就会用 main.css 里的下一个字体（Verdana）补上。
+# 代码块因此也没用 B612 Mono，直接用系统等宽字体。
+SKIP_PARENS = ("U+0000-00FF", "U+0000-0027, U+002A-00FF")
 
 # 站点是英文的，中文由系统字体兜底，所以只要拉丁字符集
 KEEP_SUBSETS = {"latin", "latin-ext"}
@@ -82,7 +86,9 @@ def main() -> int:
         family = re.search(r"font-family:\s*'([^']+)'", block).group(1)
         weight = re.search(r"font-weight:\s*([^;]+);", block).group(1).strip()
 
-        name = f"{family.lower().replace(' ', '-')}-{subset}.woff2"
+        style = "i" if "font-style: italic" in block else ""
+
+        name = f"{family.lower().replace(' ', '-')}-{weight.replace(' ', '-')}{style}-{subset}.woff2"
         dest = FONT_DIR / name
 
         if name not in seen:
@@ -92,7 +98,7 @@ def main() -> int:
             seen.add(name)
             print(f"  {name:<34} {len(data)/1024:6.1f} KB  ({family} {weight}, {subset})")
 
-        local = block.replace(remote, f"../fonts/{name}")
+        local = block.replace(remote, f"../fonts/{name}").replace(*SKIP_PARENS)
         out.append(f"/* {family} · {subset} */\n{local}")
 
     if not out:

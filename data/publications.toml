@@ -1,94 +1,108 @@
 # ─────────────────────────────────────────────────────────────
 #  论文列表
 #
-#  排序：build.py 按 (year, month) 倒序排。month 是会议实际召开的月份，
+#  排序：build.py 按 (year, month) 倒序排，month 是会议实际召开的月份。
 #  同年同月的按本文件里的先后顺序（主会论文排在 workshop 前面）。
-#  会议时间地点已核实：
-#    CHI '26            2026-04-13 ~ 17   Barcelona, Spain
-#    UbiComp/ISWC '26   2026-10-11 ~ 15   Shanghai, China
-#    UbiComp/ISWC '25   2025-10-12 ~ 16   Espoo, Finland（Aalto 大学）
+#
+#  字段
+#    venue / place / pages   拼成一行出处，按 ACM 引用格式的顺序
+#    doi                     只填编号，链接由 build.py 生成
+#    pdf / pdf_pages         文件大小由 build.py 读真实文件得出，不用手填
+#    abstract                用论文原文摘要，不要改写
+#    bibtex                  有 DOI 的从 Crossref 取，字段与 ACM DL 一致
 #
 #  三篇论文都是 CC BY 4.0，可以自由托管，PDF 放在 assets/papers/。
 #
 #  ⚠ "Beyond the Screen" 没有 PDF，其中 Yibo Meng / Yan Guan 是按 CV 缩写
 #     与 companion-animal 那篇的合作者对应推定的，B. Liu 仍是缩写，请核对。
-#  ⚠ companion-animal 那篇 PDF 里印了两个 DOI，都不能用：
+#  ⚠ companion-animal 那篇 PDF 里印了两个 DOI，都不能用（2026-12-29 再次核对过）：
 #       10.1145/3714394.3756321 → 已注册，但指向另一篇论文
 #       10.1145/3714394.3754404 → 未在 Crossref 注册
-#     建议跟合作者或 ACM 核实，确认后填进 links。
 # ─────────────────────────────────────────────────────────────
 
 [[pub]]
-title      = "From One-Time Choices to Future Behavior: Revising Privacy Rules for AI Assistants in Shared Spaces"
-authors    = ["Ziyuan Qu", "Jiaxi Hu", "Zhiqi Gao"]
-venue      = "UbiComp Companion"
-venue_full = "Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing · Shanghai, China · 11–15 October 2026"
-year       = 2026
-month      = 10
-award      = "To appear"
-selected   = true
-thumb      = "assets/img/pubs/privacy-rules.jpg"
-# ⚠ DOI 10.1145/3798063.3837404 目前在 doi.org 返回 404、Crossref 也无记录——
-#    会议还没开、论文集尚未发布。10 月之后把 doi 加回下面这行即可。
-links      = { pdf = "assets/papers/privacy-rules-ubicomp26.pdf" }
-abstract   = """
-An AI assistant in a shared room hears people who never asked to be recorded. Our prototype lets the
-primary user set privacy rules and decide, in the moment, whether a bystander's remark may be used —
-then either confine that decision to the current event or save it as a rule for later ones. A
-five-participant formative walkthrough found everyone could complete the decision, but two could not
-tell which future situations their saved rule would cover. The lesson is specific: when someone saves
-a privacy rule, its future reach has to be visible at the moment of saving.
+title     = "From One-Time Choices to Future Behavior: Revising Privacy Rules for AI Assistants in Shared Spaces"
+authors   = ["Ziyuan Qu", "Jiaxi Hu", "Zhiqi Gao"]
+venue     = "Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp Companion 2026)"
+place     = "Shanghai, China"
+pages     = "2267–2271"
+year      = 2026
+month     = 10
+selected  = true
+thumb     = "assets/img/pubs/privacy-rules.jpg"
+doi       = "10.1145/3798063.3837404"
+pdf       = "assets/papers/privacy-rules-ubicomp26.pdf"
+pdf_pages = 5
+abstract  = """
+AI assistants used in shared physical spaces may capture speech from people who are not the primary user. They may also keep that information or use it in later actions. Users therefore need to understand the assistant's allowed actions and the later effects of decisions made during use. We present a prototype AI assistant for a shared space in which users set privacy rules and respond when another person's captured comment may be included. After making a decision, they can limit it to the current event or save it as a future rule for later events involving the same type of comment. A review screen records the result. In a formative walkthrough with five participants, all participants completed the decision task. Two needed clarification about which later situations a saved future rule covered. The walkthrough highlights a specific interface issue: future effects need to be visible when users save privacy rules for later use. The study concerns primary-user management of bystander-related information; the prototype does not provide direct notice or control to bystanders.
+"""
+bibtex    = """
+@inproceedings{Qu_2026,
+  author    = {Qu, Ziyuan and Hu, Jiaxi and Gao, Zhiqi},
+  title     = {From One-Time Choices to Future Behavior: Revising Privacy Rules for AI Assistants in Shared Spaces},
+  booktitle = {Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing},
+  year      = {2026},
+  month     = oct,
+  pages     = {2267--2271},
+  publisher = {ACM},
+  doi       = {10.1145/3798063.3837404}
+}
 """
 
 [[pub]]
-title      = "Mapping the Landscape of Affective Extended Reality: A Scoping Review of Biodata-Driven Systems for Understanding and Sharing Emotions"
-authors    = ["Zhidian Lin", "Allison Jing", "Ziyuan Qu", "Fabio Zambetta", "Ryan M. Kelly"]
-venue      = "CHI"
-venue_full = "ACM CHI Conference on Human Factors in Computing Systems · Barcelona, Spain · 13–17 April 2026"
-year       = 2026
-month      = 4
-award      = "Honorable Mention"
-selected   = true
-thumb      = "assets/img/pubs/affective-xr.jpg"
-links      = { pdf = "assets/papers/affective-xr-chi26.pdf", doi = "https://doi.org/10.1145/3772318.3791012" }
-abstract   = """
-Introduces affective extended reality as a way to characterise XR systems that use biodata to make
-emotion understandable. HCI has produced many such systems, but they had not been mapped into a
-coherent whole. We reviewed 82 papers at the intersection of biodata, emotion and XR, analysing the
-sensing technologies they rely on, the interaction techniques they employ, and the design space they
-collectively describe.
+title     = "Mapping the Landscape of Affective Extended Reality: A Scoping Review of Biodata-Driven Systems for Understanding and Sharing Emotions"
+authors   = ["Zhidian Lin", "Allison Jing", "Ziyuan Qu", "Fabio Zambetta", "Ryan M. Kelly"]
+venue     = "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI 2026)"
+place     = "Barcelona, Spain"
+pages     = "1–30"
+year      = 2026
+month     = 4
+award     = "Honorable Mention"
+selected  = true
+thumb     = "assets/img/pubs/affective-xr.jpg"
+doi       = "10.1145/3772318.3791012"
+pdf       = "assets/papers/affective-xr-chi26.pdf"
+pdf_pages = 30
+abstract  = """
+This paper introduces the notion of affective extended reality (XR) to characterise XR systems that use biodata to enable understanding of emotions. The HCI literature contains many such systems, but they have not yet been mapped into a coherent whole. To address this, we conducted a scoping review of 82 papers that explore the nexus of biodata, emotions, and XR. We analyse the technologies used in these systems, the interaction techniques employed, and the methods used to evaluate their effectiveness. Through our analysis, we contribute a mapping of the current landscape of affective XR, revealing diversity in the goals for enabling emotion sharing. We demonstrate how HCI researchers have explored the design of the interaction flows in XR biofeedback systems, highlighting key design dimensions and challenges in understanding emotions. We discuss underused approaches for emotion sharing and highlight opportunities for future research on affective XR.
+"""
+bibtex    = """
+@inproceedings{Lin_2026,
+  author    = {Lin, Zhidian and Jing, Allison and Qu, Ziyuan and Zambetta, Fabio and Kelly, Ryan M.},
+  title     = {Mapping the Landscape of Affective Extended Reality: A Scoping Review of Biodata-Driven Systems for Understanding and Sharing Emotions},
+  booktitle = {Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
+  series    = {CHI '26},
+  year      = {2026},
+  month     = apr,
+  pages     = {1--30},
+  publisher = {ACM},
+  doi       = {10.1145/3772318.3791012}
+}
 """
 
 [[pub]]
-title      = "Beyond the Screen: Passive Peripheral Touch for Reducing Occlusion in Mobile Interaction"
-authors    = ["Ziyuan Qu", "Yibo Meng", "B. Liu", "Yan Guan"]
-venue      = "CHI Workshop"
-venue_full = "Cross-Sensory Futures: Rewiring Perception in HCI — Workshop at ACM CHI 2026 · Barcelona, Spain · April 2026"
-year       = 2026
-month      = 4
-award      = "Accepted"
-selected   = true
-thumb      = "assets/img/projects/touch-it.jpg"
-abstract   = """
-A passive, battery-free accessory that moves the finger off the screen. Metal tines act as extended
-electrodes so taps and swipes still register while the hand stops covering what the user is trying
-to read.
-"""
+title     = "Beyond the Screen: Passive Peripheral Touch for Reducing Occlusion in Mobile Interaction"
+authors   = ["Ziyuan Qu", "Yibo Meng", "B. Liu", "Yan Guan"]
+venue     = "Cross-Sensory Futures: Rewiring Perception in HCI, workshop at CHI 2026"
+place     = "Barcelona, Spain"
+year      = 2026
+month     = 4
+selected  = true
+thumb     = "assets/img/projects/touch-it.jpg"
+project   = "touch-it"
 
 [[pub]]
-title      = "Companion Animal Emotion and Health Status Monitoring Based on Wearable Multimodal Sensing"
-authors    = ["Yibo Meng", "Ziyuan Qu", "Yan Guan"]
-venue      = "UbiComp/ISWC Companion"
-venue_full = "Companion of the 2025 ACM International Joint Conference on Pervasive and Ubiquitous Computing and the 2025 ACM International Symposium on Wearable Computers · Espoo, Finland · 12–16 October 2025"
-year       = 2025
-month      = 10
-award      = "Poster · Equal contribution"
-selected   = false
-thumb      = "assets/img/pubs/companion-animal.jpg"
-links      = { pdf = "assets/papers/companion-animal-ubicomp25.pdf" }
-abstract   = """
-Judging how a dog feels usually depends on subjective observation. This non-invasive wearable system
-combines electrodermal activity, photoplethysmography, inertial sensing and audio, and applies machine
-learning to separate three states — excitement, anxiety and relaxation — at 78.5% accuracy. A low-cost
-starting point for ubiquitous animal-computer interaction.
+title     = "Companion Animal Emotion and Health Status Monitoring Based on Wearable Multimodal Sensing"
+authors   = ["Yibo Meng", "Ziyuan Qu", "Yan Guan"]
+venue     = "Companion of the 2025 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp Companion 2025)"
+place     = "Espoo, Finland"
+year      = 2025
+month     = 10
+award     = "Poster. Equal contribution."
+selected  = false
+thumb     = "assets/img/pubs/companion-animal.jpg"
+pdf       = "assets/papers/companion-animal-ubicomp25.pdf"
+pdf_pages = 5
+abstract  = """
+The emotional state of companion animals (such as dogs) is closely related to their health and well-being, but traditional evaluation methods rely on subjective observation and lack objective quantification methods. This paper proposes a non-invasive monitoring system based on multimodal wearable sensing. By collecting skin electrodermal activity (EDA), photoplethysmography (PPG), inertial measurement unit (IMU) and sound data, combined with machine learning methods, it can realize the automatic recognition of canine emotional state. Experimental results show that the system can effectively distinguish three typical emotional states: excitement, anxiety and relaxation, with a classification accuracy of 78.5%. This study provides a wearable and low-cost solution for companion animal emotion monitoring and lays the foundation for future research on ubiquitous animal-computer interaction (ACI).
 """

@@ -3,84 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Spirit of the Digital Age: An Animated Tapestry of News · Ziyuan Qu</title>
-<meta name="description" content="Live news, classified in the browser, sets the conditions under which a cellular automaton grows.">
+<title>The Spirit of the Digital Age: An Animated Tapestry of News - Ziyuan Qu</title>
+<meta name="description" content="A cellular automaton driven by the sentiment of live news stories, classified in the browser.">
 <meta name="author" content="Ziyuan Qu">
-<meta property="og:title" content="The Spirit of the Digital Age: An Animated Tapestry of News · Ziyuan Qu">
-<meta property="og:description" content="Live news, classified in the browser, sets the conditions under which a cellular automaton grows.">
+<meta property="og:title" content="The Spirit of the Digital Age: An Animated Tapestry of News - Ziyuan Qu">
+<meta property="og:description" content="A cellular automaton driven by the sentiment of live news stories, classified in the browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziyuan Qu">
 <link rel="canonical" href="https://ziyuanqu.dev/projects/news-tapestry.html">
 <meta property="og:url" content="https://ziyuanqu.dev/projects/news-tapestry.html">
-<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=1e66fc4d">
-<link rel="stylesheet" href="/assets/css/main.css?v=b7ee12cc">
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=348595e7">
+<link rel="stylesheet" href="/assets/css/main.css?v=576acbec">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="/index.html">Ziyuan Qu</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="nav__links" id="navlinks">
-      <a href="/index.html">about</a><a href="/publications.html">publications</a><a href="/projects.html" aria-current="page">projects</a><a href="/cv.html">cv</a>
-      <button class="theme-toggle" type="button" data-state="system" aria-label="Toggle theme"><span data-icon="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/></svg></span><span data-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span data-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 13.6A8.4 8.4 0 1 1 10.4 3.6a6.6 6.6 0 0 0 10 10Z"/></svg></span></button>
-    </div>
-  </div>
-</nav>
+<header class="top">
+  <p class="top__name"><a href="/index.html">Ziyuan Qu</a></p>
+  <nav aria-label="Site"><a href="/index.html">Home</a><a href="/publications.html">Publications</a><a href="/projects.html" aria-current="page">Projects</a><a href="/cv.html">CV</a></nav>
+</header>
 
 <main id="main">
-<div class="wrap wrap--wide">
-  <a class="pfloat" href="/projects.html" aria-label="Back to all projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Projects</span>
-  </a>
-  <p class="pback"><a href="/projects.html">← Projects</a></p>
-  <header class="phead">
-    <span class="label">Visualisation · 2025 · Concept · Code · Visual mapping</span>
+<div class="row doc">
+  <nav class="doc__nav" aria-label="On this page"><a href="/projects.html">← All projects</a><ul><li><a href="#from-text-to-score">From text to score</a></li><li><a href="#the-rule">The rule</a></li><li><a href="#what-the-score-changes">What the score changes</a></li><li><a href="#what-the-model-reads">What the model reads</a></li></ul></nav>
+  <article>
     <h1>The Spirit of the Digital Age: An Animated Tapestry of News</h1>
-    <p class="phead__lead">A live news feed rendered as a woven surface. Each story is classified in the browser by a sentiment
-model, and the result does not choose an image — it sets the conditions under which a cellular automaton
-grows. Upbeat coverage weaves fast, dense and luminous; bleak coverage thins out, slows down and stops
-renewing itself. The rule underneath never changes. What the piece ends up showing most clearly is not
-the mood of the news but what a sentiment model actually listens to.</p>
-    <div class="phead__foot"><span class="tag">Sentiment analysis</span><span class="tag">Cellular automata</span><span class="tag">Transformers.js</span><span class="tag">p5.js</span></div>
-    <div class="pills"><a class="pill" href="https://youtu.be/wCdlqLWAuVU" target="_blank" rel="noopener">video</a><a class="pill" href="https://github.com/ziyuan509/Realtime-news-emotion" target="_blank" rel="noopener">code</a></div>
-  </header>
-  <div class="phero reveal"><img src="/assets/img/projects/news-tapestry.jpg" alt=""></div>
-  <div class="facts reveal"><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2"/><path d="M18.6 18.6a9.4 9.4 0 0 0 0-13.2"/></svg></span><span class="fact__label">Input</span><span class="fact__value">Live US top stories from NewsAPI, one per step</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.4 4.6 12l4 3.6M15.4 8.4l4 3.6-4 3.6M13.6 5.4l-3.2 13.2"/></svg></span><span class="fact__label">Model</span><span class="fact__value">Quantised DistilBERT (SST-2), run client-side with Transformers.js</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 8.4 4.4-8.4 4.4-8.4-4.4L12 3.2Z"/><path d="m3.6 12 8.4 4.4 8.4-4.4M3.6 16.4 12 20.8l8.4-4.4"/></svg></span><span class="fact__label">Mapping</span><span class="fact__value">Five bands → tempo, seeding, mutation, trail, glow</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.4" width="18.8" height="12.6" rx="1.4"/><path d="M8.4 20.6h7.2M12 17.2v3.4"/></svg></span><span class="fact__label">Rendering</span><span class="fact__value">p5.js · HighLife (B36/S23) on a wrapping grid</span></div></div>
-  <div class="psecs"><section class="psec reveal"><h2>A binary model on a continuous axis</h2><div class="psec__body">The reader steps through stories with a single control. Each step pulls the next story from NewsAPI and
-classifies its text — the opening paragraph where the API supplies one, otherwise headline and standfirst —
-with a DistilBERT model fine-tuned on SST-2, loaded through Transformers.js and run entirely in the page.
-SST-2 is a two-class task, so the model returns a label and a probability rather than a position on a
-scale. The score folds the two into one axis: the label picks the side, the probability picks the distance
-from the centre, softened by an exponent of 1.5 and capped at 0.1 and 0.9 so that no single story reads
-as absolute.
-<br><br>
-The mapping has a consequence worth stating plainly. A two-class model never answers <em>neither</em>:
-its winning probability is always at least 0.5, so a positive label lands between 0.64 and 0.9 and a
-negative one between 0.1 and 0.36. The neutral band exists in the mapping, but only a failed
-classification ever reaches it. The visualisation is always taking a side.</div><figure class="psec__code"><pre><code>const confidence = Math.pow(sentiment.score, 1.5);
+    <p>A sentiment model in the browser classifies live news stories, and the score sets the conditions for a cellular automaton. Positive stories grow fast, dense and bright. Negative ones are sparse and slow. The automaton's rule stays the same throughout. In the end the piece showed more about the sentiment model than about the news, which is what the last section covers.</p>
+    <p><a href="https://youtu.be/wCdlqLWAuVU">Video (YouTube)</a>, <a href="https://github.com/ziyuan509/Realtime-news-emotion">Source code (GitHub)</a></p>
+    <div class="hero"><img src="/assets/img/projects/news-tapestry.jpg" alt="The Spirit of the Digital Age: An Animated Tapestry of News" width="1196" height="746"></div>
+    <table class="spec"><tbody><tr><th scope="row">Year</th><td>2025</td></tr><tr><th scope="row">Type</th><td>Visualisation</td></tr><tr><th scope="row">My part</th><td>Concept, code, visual mapping</td></tr><tr><th scope="row">Input</th><td>US top stories from NewsAPI, one at a time</td></tr><tr><th scope="row">Model</th><td>DistilBERT fine-tuned on SST-2, quantised, run client-side with Transformers.js</td></tr><tr><th scope="row">Automaton</th><td>HighLife (B36/S23) on a wrapping grid, drawn with p5.js</td></tr></tbody></table>
+    <section id="from-text-to-score"><h2>From text to score</h2><p>One button steps through the stories. Each press takes the next story from NewsAPI and classifies its text: the opening paragraph if the API supplies one, otherwise the headline and description. SST-2 has two classes, so the model returns a label and a probability, and the code combines them into one score. The label picks the side. The probability sets the distance from 0.5, softened with an exponent of 1.5 and capped at 0.1 and 0.9.</p><p>A two-class model can't answer “neutral”. The winning probability is always at least 0.5, so positive scores land between 0.64 and 0.9 and negative ones between 0.1 and 0.36. The neutral band exists in the code, but only a failed classification reaches it.</p><figure><pre><code>const confidence = Math.pow(sentiment.score, 1.5);
 if (sentiment.label === &#x27;POSITIVE&#x27;) {
   score = 0.5 + (confidence * 0.4); // Max score will be 0.9, not 1.0
 } else if (sentiment.label === &#x27;NEGATIVE&#x27;) {
   score = 0.5 - (confidence * 0.4); // Min score will be 0.1, not 0.0
 } else {
   score = 0.5; // Neutral
-}</code></pre><figcaption>sentiment.js — folding label and probability into one score</figcaption></figure></section><section class="psec reveal"><h2>One rule, five regimes</h2><div class="psec__body">The automaton runs HighLife — a dead cell is born with three or six live neighbours, a live one survives
-with two or three — on a grid that wraps at its edges, so a pattern leaving one side re-enters from the
-other instead of dying against a wall. That rule is fixed. Sentiment never rewrites it; it changes the
-conditions the rule runs under. The one place sentiment reaches inside a generation is mutation: every
-cell the rule leaves dead gets a small, band-dependent chance of igniting on its own.
-<br><br>
-Holding the rule constant is what makes the bands comparable. If each band ran different physics, the
-five states would be five unrelated animations and the difference between them would carry no meaning.
-With one rule, a change in tempo or density reads as the same system under different weather.</div><figure class="psec__code"><pre><code>if (state == 0 &amp;&amp; (neighbors == 3 || neighbors == 6)) {
+}</code></pre><figcaption><b>Listing 1.</b> sentiment.js, combining label and probability into one score.</figcaption></figure></section>
+<section id="the-rule"><h2>The rule</h2><p>The automaton runs HighLife. A dead cell is born with three or six live neighbours, and a live cell survives with two or three. The grid wraps at its edges. Sentiment never changes this rule. The only sentiment-dependent step inside a generation is mutation, which gives every cell the rule leaves dead a small chance of coming alive.</p><figure><pre><code>if (state == 0 &amp;&amp; (neighbors == 3 || neighbors == 6)) {
   next[i][j] = 1;
 } else if (state == 1 &amp;&amp; (neighbors == 2 || neighbors == 3)) {
   next[i][j] = 1;
@@ -89,55 +55,38 @@ With one rule, a change in tempo or density reads as the same system under diffe
 }
 if (next[i][j] == 0 &amp;&amp; random(1) &lt; visParams.mutationRate) {
   next[i][j] = 1;
-}</code></pre><figcaption>sketch.js — the fixed rule, then the only sentiment-dependent step</figcaption></figure></section><section class="psec reveal"><h2>What each band changes</h2><div class="psec__body">Each band sets five parameters. <em>Step</em> is how many frames pass between generations.
-<em>Seed</em> is how much of the grid is alive when a new story arrives and the grid is re-seeded.
-<em>Wash</em> is the opacity of the dark layer painted over the whole canvas every frame: low values let
-dead cells linger as afterimages, high values erase them almost at once. <em>Glow</em> draws a
-translucent halo behind each live cell.
-<div class="ptable"><table>
+}</code></pre><figcaption><b>Listing 2.</b> sketch.js, one cell in one generation.</figcaption></figure></section>
+<section id="what-the-score-changes"><h2>What the score changes</h2><p><em>Step</em> is the number of frames between generations. <em>Seed</em> is the share of cells alive when a new story arrives and the grid is refilled. <em>Wash</em> is the opacity (out of 255) of the dark layer painted over the canvas every frame, so a low value lets dead cells linger as afterimages. <em>Glow</em> is the opacity of a halo behind each live cell. With mutation at zero, the lowest band can only settle into still lifes and oscillators.</p><div class="scroll"><table id="bands">
 <thead><tr><th>Band</th><th class="n">Score</th><th class="n">Step</th><th class="n">Seed</th><th class="n">Mutation</th><th class="n">Wash</th><th class="n">Glow</th></tr></thead>
 <tbody>
-<tr><td class="band"><span class="sw" style="background:rgb(255,223,0)"></span>Very positive</td><td class="n">≥ 0.8</td><td class="n">3 fr</td><td class="n">40%</td><td class="n">0.5%</td><td class="n">20</td><td class="n">30</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(0,255,127)"></span>Positive</td><td class="n">0.6–0.8</td><td class="n">5 fr</td><td class="n">30%</td><td class="n">0.2%</td><td class="n">35</td><td class="n">15</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(100,149,237)"></span>Neutral</td><td class="n">0.4–0.6</td><td class="n">8 fr</td><td class="n">25%</td><td class="n">0.1%</td><td class="n">40</td><td class="n">—</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(220,20,60)"></span>Negative</td><td class="n">0.2–0.4</td><td class="n">12 fr</td><td class="n">20%</td><td class="n">0.05%</td><td class="n">50</td><td class="n">—</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(75,0,130)"></span>Very negative</td><td class="n">&lt; 0.2</td><td class="n">20 fr</td><td class="n">15%</td><td class="n">0</td><td class="n">60</td><td class="n">—</td></tr>
-</tbody></table></div>
-Read together, the parameters pull the same way. Positive coverage is fast, crowded, self-renewing and
-leaves light behind it. Negative coverage is slow and sparse, and at the bottom band, with mutation at
-zero, nothing new can arise: the grid can only settle into still lifes and oscillators and stay there.</div><figure class="psec__fig"><img src="/assets/img/projects/news-tapestry-levels.jpg" alt="" loading="lazy"><figcaption>Four of the five bands, each a frame from the running system: very negative and negative above, positive and very positive below. Neutral is missing because the model never produced it.</figcaption></figure></section><section class="psec reveal"><h2>The model hears the framing, not the event</h2><div class="psec__body">Run against live coverage, the system's most legible output turned out to be a portrait of the
-classifier. SST-2 is built from film-review sentences, and the model scores news the way it would score
-a review: by the valence of the wording, not the weight of what happened. A rally in US stocks, written
-in the language of earnings, comes out as bleak as a credit scare. A military strike that left survivors,
-and a missile parade framed as a party anniversary, come out positive.
-<div class="ptable"><table>
-<thead><tr><th>Story</th><th>Band</th><th class="n">Score</th><th class="n">Conf.</th></tr></thead>
+<tr><th scope="row"><i class="sw" style="background:rgb(255,223,0)"></i><span>Very positive</span></th><td class="n">0.8 and up</td><td class="n">3</td><td class="n">40%</td><td class="n">0.5%</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(0,255,127)"></i><span>Positive</span></th><td class="n">0.6–0.8</td><td class="n">5</td><td class="n">30%</td><td class="n">0.2%</td><td class="n">35</td><td class="n">15</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(100,149,237)"></i><span>Neutral</span></th><td class="n">0.4–0.6</td><td class="n">8</td><td class="n">25%</td><td class="n">0.1%</td><td class="n">40</td><td class="n">0</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(220,20,60)"></i><span>Negative</span></th><td class="n">0.2–0.4</td><td class="n">12</td><td class="n">20%</td><td class="n">0.05%</td><td class="n">50</td><td class="n">0</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(75,0,130)"></i><span>Very negative</span></th><td class="n">below 0.2</td><td class="n">20</td><td class="n">15%</td><td class="n">0</td><td class="n">60</td><td class="n">0</td></tr>
+</tbody></table></div><figure data-live="highlife"><img src="/assets/img/projects/news-tapestry-levels.jpg" alt="Frames from the project: very negative and negative (top), positive and very positive (bottom)." width="1440" height="904" loading="lazy"><figcaption><b>Figure 1.</b> <span>Frames from the project: very negative and negative (top), positive and very positive (bottom).</span><span data-live-caption hidden>The automaton running with the project&#x27;s rule, parameters and colours, without the news feed. Pick a band in the table to switch.</span></figcaption></figure></section>
+<section id="what-the-model-reads"><h2>What the model reads</h2><p>SST-2 is built from sentences in film reviews, and the model scores news the way it would score a review: by how it is worded. A rise in US stocks scores almost as low as a credit scare. A military strike that left survivors, and a missile parade framed as a party anniversary, both come out positive.</p><div class="scroll"><table>
+<thead><tr><th>Story (paraphrased)</th><th>Source</th><th class="n">Score</th><th class="n">Confidence</th></tr></thead>
 <tbody>
-<tr><td>Asian stocks slide on US lending fears<span class="src">Bloomberg</span></td><td>Very negative</td><td class="n">0.10</td><td class="n">99.6%</td></tr>
-<tr><td>Two NFL rookies praised as “psychopaths”<span class="src">New York Post</span></td><td>Very negative</td><td class="n">0.11</td><td class="n">98.4%</td></tr>
-<tr><td>US stock futures rise on strong bank earnings<span class="src">CNBC</span></td><td>Very negative</td><td class="n">0.12</td><td class="n">96.8%</td></tr>
-<tr><td>Streaming series casts its next villain<span class="src">Variety</span></td><td>Negative</td><td class="n">0.27</td><td class="n">69.9%</td></tr>
-<tr><td>US strike on a boat in the Caribbean leaves survivors<span class="src">CBS News</span></td><td>Positive</td><td class="n">0.77</td><td class="n">76.9%</td></tr>
-<tr><td>North Korea parades a new ICBM for the ruling party’s 80th<span class="src">CNN</span></td><td>Very positive</td><td class="n">0.87</td><td class="n">95.2%</td></tr>
-<tr><td>Pop star hits back at her ex-husband’s memoir<span class="src">Yahoo News UK</span></td><td>Very positive</td><td class="n">0.88</td><td class="n">97.0%</td></tr>
+<tr><td>Asian stocks slide on US lending fears</td><td>Bloomberg</td><td class="n">0.10</td><td class="n">99.6%</td></tr>
+<tr><td>Two NFL rookies praised as “psychopaths”</td><td>New York Post</td><td class="n">0.11</td><td class="n">98.4%</td></tr>
+<tr><td>US stock futures rise on strong bank earnings</td><td>CNBC</td><td class="n">0.12</td><td class="n">96.8%</td></tr>
+<tr><td>Streaming series casts its next villain</td><td>Variety</td><td class="n">0.27</td><td class="n">69.9%</td></tr>
+<tr><td>US strike on a boat in the Caribbean leaves survivors</td><td>CBS News</td><td class="n">0.77</td><td class="n">76.9%</td></tr>
+<tr><td>North Korea parades a new ICBM for the ruling party’s 80th</td><td>CNN</td><td class="n">0.87</td><td class="n">95.2%</td></tr>
+<tr><td>Pop star hits back at her ex-husband’s memoir</td><td>Yahoo News UK</td><td class="n">0.88</td><td class="n">97.0%</td></tr>
 </tbody></table></div>
-Two things follow. A confident score is not a correct one: the parade is read as very positive at 95%.
-And the gap between the tone a model hears and the event a story reports is not only noise to engineer
-away — it says something about how the story was written. That gap is what
-<em>Dissonant Affect</em>, my current research project, takes up as design material: setting the
-affective reading beside the framing so that readers can see where the two diverge.</div><figure class="psec__fig"><img src="/assets/img/projects/news-tapestry-readings.jpg" alt="" loading="lazy"><figcaption>Two readings from the running system. A casting announcement scores negative; a missile parade scores very positive, at 95% confidence.</figcaption></figure></section></div>
-  <p class="pback pback--end"><a href="/projects.html">← All projects</a></p>
+<p>The parade scores 0.87 at 95% confidence, so confidence says little about whether a reading makes sense. My current project, <em>Dissonant Affect</em>, works with this gap. It puts the model's emotional reading next to the framing of the story, so readers can see where the two differ.</p><figure><img src="/assets/img/projects/news-tapestry-readings.jpg" alt="Two readings from the running project. A casting announcement scores negative and a missile parade scores very positive." width="1440" height="1039" loading="lazy"><figcaption><b>Figure 2.</b> <span>Two readings from the running project. A casting announcement scores negative and a missile parade scores very positive.</span></figcaption></figure></section>
+  </article>
 </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap wrap--wide foot__inner">
-    <span>© 2026 Ziyuan Qu</span>
-    
-    <span class="foot__updated">updated 2026-11-26</span>
-  </div>
+  <span>Ziyuan Qu, <a href="mailto:ziyuan.qu@student.rmit.edu.au">ziyuan.qu@student.rmit.edu.au</a>. Last updated 29 December 2026.</span>
+  <button class="theme" type="button" hidden>Colours: auto</button>
 </footer>
 
-<script src="/assets/js/site.js?v=34c1764b" defer></script>
+<script src="/assets/js/site.js?v=ae239ead" defer></script>
+<script src="/assets/js/highlife.js?v=85996dc5" defer></script>
 </body>
 </html>

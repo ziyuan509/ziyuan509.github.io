@@ -1,81 +1,68 @@
 # ─────────────────────────────────────────────────────────────
-#  作品
+#  作品（按年份从新到旧）
 #
-#  详情页写作定位：讲技术逻辑与交互实现，不写制作流程。
-#  读者是 HCI 同行——他们关心「这个交互为什么这样设计、系统怎么支撑它」，
-#  不关心先切了板材再装了投影仪。
+#  写作定位：讲技术逻辑与交互实现，不写制作流程。读者是 HCI 同行。
+#
+#  语气约定（2026-12 改版时定的，加新项目请照着写）
+#    · 直接陈述：先说系统做什么，再说为什么。
+#    · 不用「不是 X，而是 Y」的句式，不写警句式的收尾。
+#    · 破折号能不用就不用；小标题写内容，不写口号。
+#    · 只写代码和 PDF 里真实存在的东西。
 #
 #  图片/视频由 tools/make_project_images.py 从 projects/image/ 生成：
-#    <slug>-card.jpg   列表页卡片，16:10 裁切
+#    <slug>-card.jpg   列表页用，16:10 裁切
 #    <slug>.jpg        详情页头图，保持原比例
 #    <slug>-<名>.jpg   正文配图，保持原比例（技术图不能裁，会切掉标注）
 #    <slug>-<名>.mp4   由 GIF 转出的视频，带同名 -poster.jpg
 #
-#  facts 的 icon 可选：place / sensing / hardware / code / people /
-#                      layers / time / display / hand
+#  字段
+#    built   列表页图片下面那行，写具体的器件 / 平台 / 库
+#    spec    详情页的参数表，[名称, 值]，行数随内容定，不用凑数
+#    section 支持 image / video+poster / code+code_note 三种媒体；
+#            live = "highlife" 会在支持 JS 时把配图换成可运行的画布
 # ─────────────────────────────────────────────────────────────
 
 [[project]]
 slug     = "theta"
 name     = "Theta"
-tagline  = "A 3D puzzle game built on ring-based music puzzles. I designed and implemented the whole interface."
+tagline  = "A 3D puzzle game where you solve rings by learning animal songs. I designed and built the interface."
 kind     = "game"
 year     = "2026"
-role     = "UI Design · Implementation · Deployment"
-tags     = ["Game UI", "Diegetic interface", "Team project"]
+built    = ["UI design and implementation", "team of seven"]
 image    = "assets/img/projects/theta.jpg"
 card     = "assets/img/projects/theta-card.jpg"
-featured = true
 links    = { play = "https://c14chan.itch.io/theta" }
 lead     = """
-A 3D puzzle game about a researcher who vanished on a remote island. The story is told through what
-the mountain laboratory left behind, and the puzzles are rings — circular arrangements rooted in group
-theory that you solve by learning the songs of the animals around you. Each solution pulls the world
-further out of silence and back toward colour. I was responsible for the interface end to end: design,
-implementation, and deployment.
+Theta is a 3D puzzle game about a researcher who vanished on a remote island. You piece the story together from what was left behind in a mountain laboratory. The puzzles are rings, circular arrangements based on group theory, and you solve them by learning the songs of the animals around you. Each solution brings some sound and colour back into the world.
 """
-facts = [
-  { icon = "display", label = "My role",   value = "Sole owner of UI design and implementation" },
-  { icon = "people",  label = "Team",      value = "Seven credited authors, plus wider contributors" },
-  { icon = "layers",  label = "Puzzle",    value = "Ring structures grounded in group theory" },
-  { icon = "hand",    label = "Input",     value = "Keyboard, mouse and controller, one layout" },
+spec = [
+  ["My part", "Interface design, implementation and deployment"],
+  ["Team",    "Seven credited authors, plus other contributors"],
+  ["Input",   "Keyboard, mouse and controller"],
 ]
 
   [[project.section]]
-  heading = "Teaching controls without leaving the world"
+  heading = "Control guide"
   body = """
-The game asks players to hold three things at once: movement, direct interaction with animals, and a
-puzzle layer with its own verbs. A conventional key-list screen would have flattened all of that into
-one undifferentiated wall of bindings. Instead the guide groups controls by <em>what they are for</em> —
-movement, interaction, puzzle actions — and lights each cluster as the player exercises it, so the
-screen doubles as a check that the input actually arrived. It also carries keyboard and controller
-bindings in the same layout rather than in separate screens, because the two are not alternative modes
-so much as alternative hands.
+Players have to learn three sets of controls: moving, interacting with animals, and working the puzzle rings. One long list of key bindings would mix them together, so the guide groups controls by what they are for. Each group lights up when the player uses it, which also confirms that the game received the input. Keyboard and controller bindings share one layout.
 """
   video = "assets/video/theta-tutorial.mp4"
   poster = "assets/img/projects/theta-tutorial-poster.jpg"
-  caption = "The operation guide: controls grouped by purpose, each lighting up as it is used."
+  caption = "The control guide. Each group lights up as the player uses it."
 
   [[project.section]]
-  heading = "A radial menu that keeps the world visible"
+  heading = "Settings menu"
   body = """
-Settings sit on a ring rather than in a stack. The shape is not decoration — it echoes the circular
-logic of the puzzles, and more practically it keeps the options within a single thumb or wrist sweep
-instead of a vertical scan. The centre stays open, so the scene behind the menu is never fully occluded
-and the player does not lose their place in the world while adjusting audio.
+Settings are arranged in a ring, like the puzzles. Every option is within one sweep of the thumb or wrist. The centre is left open, so the scene stays visible behind the menu while the player adjusts the audio.
 """
   video = "assets/video/theta-settings.mp4"
   poster = "assets/img/projects/theta-settings-poster.jpg"
-  caption = "Radial settings: one sweep to reach any option, the world still legible behind it."
+  caption = "The settings ring, with the scene still visible through the centre."
 
   [[project.section]]
-  heading = "Making the puzzle readable"
+  heading = "Puzzle feedback"
   body = """
-The ring puzzles are the part players get stuck on, and almost always because they cannot see the
-structure rather than because the structure is hard. The interface work here was about surfacing state:
-which positions are filled, which are still open, and what the ring is doing in response to an input.
-Feedback is immediate and local — the element you touched responds before anything else does — so cause
-and effect stay attached to each other.
+When players get stuck on a ring, it is almost always because they can't see its structure. The interface shows which positions are filled, which are still open, and what the ring is doing in response to an input. The element you touch responds before anything else on the screen does.
 """
   video = "assets/video/theta-bird.mp4"
   poster = "assets/img/projects/theta-bird-poster.jpg"
@@ -85,98 +72,88 @@ and effect stay attached to each other.
 [[project]]
 slug     = "was-here"
 name     = "Was Here: From Presence to Trace"
-tagline  = "A projection installation that holds one motion signal constant and varies how it is represented four times."
+tagline  = "A corridor projection that shows passers-by as a silhouette, a surveillance view, a disturbance and a stream of data."
 kind     = "installation"
 year     = "2025"
-role     = "Concept · Algorithms · Fabrication"
-tags     = ["Projection", "Computer vision", "Passive interaction"]
+built    = ["YOLOv8", "TouchDesigner", "NDI", "OSC"]
 image    = "assets/img/projects/was-here.jpg"
 card     = "assets/img/projects/was-here-card.jpg"
-featured = true
+links    = { code = "https://github.com/ziyuan509/S1_STUDIO" }
+# 照片里四个画框从左到右是 4、3、2、1，图注别写反。
+# 参数都来自 S1_STUDIO/silhouette_stream.py。
 lead     = """
-An interactive projection installation in a corridor at RMIT that people walk through rather than stop
-in. Four adjacent frames read the same motion signal and represent it four different ways — a live
-silhouette, a data trail, a mark on the environment, and an anonymous flow. Watching them left to right
-is watching a person be progressively abstracted by the system that noticed them.
+An interactive projection in a corridor at RMIT. Cameras pick up people as they walk through, and four frames show their presence in four stages, from a recognisable outline to an anonymous stream of data.
 """
-facts = [
-  { icon = "sensing", label = "Input",    value = "Camera motion capture, single shared signal" },
-  { icon = "layers",  label = "Output",   value = "Four representations of that one signal" },
-  { icon = "hand",    label = "Consent",  value = "Passive — no dwell, no trigger, no opt-in" },
-  { icon = "place",   label = "Setting",  value = "A through-route, not a destination" },
+spec = [
+  ["My part",   "Concept, algorithms, fabrication"],
+  ["Cameras",   "Two USB webcams at 640 × 480"],
+  ["Detection", "YOLOv8n-seg, person class only, confidence 0.25"],
+  ["Transport", "NDI for video, OSC for the person count"],
+  ["Rendering", "TouchDesigner"],
 ]
 
   [[project.section]]
-  heading = "Holding the input constant, varying the representation"
+  heading = "The four frames"
   body = """
-The design move is a controlled comparison. All four frames consume the same camera-derived motion
-signal; what changes between them is only how that signal is rendered. The first is indexical — a
-silhouette that maps one-to-one onto the body and fades after a few seconds. The second abstracts to
-trajectory: the person becomes a trail. The third records an effect on the environment that persists
-after the person has gone. The fourth aggregates, and the individual stops being recoverable at all.
-<br><br>
-Because the input never changes, the difference a viewer feels between frame one and frame four is
-attributable entirely to representation. That is the argument the piece is making: how a system chooses
-to depict you determines whether you remain a person in it.
+Frame 1 projects the silhouette of whoever is walking past. It stays for a few seconds and fades. Frame 2 is a surveillance view, with red motion lines and white rectangles following the body. Frame 3 is a point cloud of the corridor that shifts and ripples when someone passes. Frame 4 is a stream of data pouring out of a wall vent. It responds to how many people there are and no longer to who they are.
 """
   image = "assets/img/projects/was-here-frames.jpg"
-  caption = "The four frames. Same signal, four levels of abstraction."
+  caption = "The frames, numbered from right to left: 1 silhouette, 2 surveillance view, 3 point cloud, 4 data stream."
 
   [[project.section]]
-  heading = "Designing for walking pace"
+  heading = "Detection"
   body = """
-In a corridor nobody stops, so latency — not resolution — set the constraints. A silhouette is only
-legible as <em>yours</em> if it appears while you are still in front of the frame; a few hundred
-milliseconds late and it reads as someone else's. That pushed the projector above the window for throw
-distance and put the camera at the base of the second window, capturing at walking height rather than
-overhead, so the detection region matched the strip of floor a person actually crosses.
+A Python script segments people in the first camera's image and sends the result to TouchDesigner. The silhouette goes out as an NDI video stream and the person count as an OSC message. The loop is capped at 15 frames per second and the model runs on every third frame to keep the CPU load down. When several people are in view, only the one detected with the highest confidence becomes the silhouette, while the count includes everyone.
+"""
+  code = """for i in detected_person_indices_cam1:
+    if boxes1.conf[i].item() > highest_conf:
+        highest_conf = boxes1.conf[i].item()
+        highest_conf_person_idx = i"""
+  code_note = "silhouette_stream.py, choosing whose silhouette is shown."
+
+  [[project.section]]
+  heading = "Placement"
+  body = """
+The first camera sits at the bottom of a window and records people from the side. The second hangs under the second-floor glass walkway and streams a view from above. The projector is at the top of a window and throws across the corridor.
 """
   image = "assets/img/projects/was-here-plan.jpg"
-  caption = "Projector and camera placement, with the capture and projection volumes mapped onto the site."
+  caption = "Camera and projector positions, with their fields of view."
 
   [[project.section]]
-  heading = "Passive interaction and the question of consent"
+  heading = "Passive interaction"
   body = """
-Nothing here asks permission. That is deliberate and uncomfortable in the way it is meant to be: the
-piece reproduces the condition it is about, which is being sensed by infrastructure you did not opt
-into. The four frames give that condition a legible shape — you can watch yourself become a silhouette,
-then a trail, then a statistic, in the time it takes to walk past.
+The corridor links the main campus to the Alumni Courtyard, and people rarely stop in it. So nobody has to stop, touch or start anything. The frames respond to walking. The piece asks whether passing through a place already counts as being present there.
 """
 
 
 [[project]]
 slug     = "telepathic-jar"
 name     = "Telepathic Jar"
-tagline  = "Two networked bottles that translate remote weather into light and mist instead of numbers."
+tagline  = "Two networked bottles that show each other's weather as light and mist."
 kind     = "installation"
 year     = "2025"
-role     = "Concept · Hardware · Firmware"
-tags     = ["IoT", "ESP32", "MQTT", "Calm technology"]
+built    = ["ESP32-S3", "BME280", "BH1750", "MQTT"]
 image    = "assets/img/projects/telepathic-jar.jpg"
 card     = "assets/img/projects/telepathic-jar-card.jpg"
-featured = true
+# 表格里的数值来自固件 success.ino（temperatureToLedColor / mapLuxToBrightness /
+# controlNebulizerBasedOnHumidity），PDF 里「亮度固定」的说法是旧版。
 links    = { video = "https://youtu.be/Q9m8JZQBXWs" }
 lead     = """
-Two bottles in two places. Each senses the weather where it stands and renders the other's conditions
-as colour, brightness and mist. Nothing is ever displayed as a number — the design question is what a
-system should <em>withhold</em> in order to stay in peripheral attention rather than demanding it.
+Two bottles in two places. Each one senses the temperature, light and humidity around it and shows the other's as colour, brightness and mist. There are no numbers on the object. You notice that the light has changed without having to read anything.
 """
-facts = [
-  { icon = "hardware", label = "Hardware", value = "ESP32-S3 · BME280 · BH1750 · NeoPixel ring · nebuliser" },
-  { icon = "sensing",  label = "Transport", value = "MQTT over TLS, symmetric publish/subscribe" },
-  { icon = "code",     label = "Sources",  value = "Local sensors plus a live weather API" },
-  { icon = "display",  label = "Rendering", value = "Colour, brightness, mist density" },
+spec = [
+  ["My part",    "Concept, hardware, firmware"],
+  ["Controller", "ESP32-S3"],
+  ["Sensors",    "BME280 (temperature, humidity), BH1750 (light)"],
+  ["Output",     "16-LED NeoPixel ring, ultrasonic nebuliser"],
+  ["Network",    "MQTT over TLS"],
+  ["Weather",    "Amap weather API"],
 ]
 
   [[project.section]]
-  heading = "One firmware, two roles"
+  heading = "Pairing"
   body = """
-Both jars run identical firmware. What differentiates them is two strings set through a web
-configuration portal on first boot: its own device ID and its partner's. Every MQTT topic is derived
-from those, so jar A publishes to <code>telepathic_jar/JarA/data</code> and subscribes to
-<code>telepathic_jar/JarB/data</code>, and the pairing is symmetric by construction rather than by
-configuration discipline. Adding a third jar would mean changing the topic scheme, not the code that
-reads sensors.
+Both jars run the same firmware. On first boot, a web configuration portal asks for the jar's own ID and its partner's, and the MQTT topics are built from those two strings. Jar A publishes to <code>telepathic_jar/JarA/data</code> and subscribes to <code>telepathic_jar/JarB/data</code>, and jar B does the reverse. Every ten seconds a jar reads its sensors and publishes the values as JSON.
 """
   code = """float temp  = bme.readTemperature();
 float hum   = bme.readHumidity();
@@ -184,79 +161,72 @@ float light = lightMeter.readLightLevel();
 
 mqttClient.publish(topic_publish_p2p_data.c_str(), output_json.c_str());
 mqttClient.subscribe(topic_subscribe_p2p_data.c_str());"""
-  code_lang = "The read-and-publish loop, from the project write-up"
+  code_note = "Reading the sensors, then publishing to and subscribing from the paired topics (excerpt)."
   image = "assets/img/projects/telepathic-jar-circuit.jpg"
-  caption = "One jar's stack: environmental sensing, a controller, a light ring and a nebuliser."
+  caption = "Wiring of one jar."
 
   [[project.section]]
-  heading = "Curating the mapping, not reporting the data"
+  heading = "From readings to light and mist"
   body = """
-The system never shows a reading. Which colours the light is allowed to take, how bright it may get,
-and what makes the nebuliser fire are all authored decisions that map temperature, humidity, pressure,
-ambient light and live weather onto an atmosphere. Weather text from the API is matched to a base hue
-before temperature adjusts it, so <em>rain</em> and <em>cold rain</em> are related but distinguishable.
-The constraint that mattered was restraint: enough resolution to feel a change, not enough to invite
-reading it as a measurement.
+Temperature sets the colour, light sets the brightness and humidity switches the mist. The steps are wide, so the ring only changes when something has clearly changed at the other end.
+<div class="scroll"><table>
+<thead><tr><th>Partner's reading</th><th>What the jar does</th></tr></thead>
+<tbody>
+<tr><td>Below 15 °C</td><td><i class="sw" style="background:rgb(0,0,150)"></i>Deep blue</td></tr>
+<tr><td>15–20 °C</td><td><i class="sw" style="background:rgb(0,0,255)"></i>Blue</td></tr>
+<tr><td>20–25 °C</td><td><i class="sw" style="background:rgb(0,255,0)"></i>Green</td></tr>
+<tr><td>25–30 °C</td><td><i class="sw" style="background:rgb(255,255,0)"></i>Yellow</td></tr>
+<tr><td>30 °C and up</td><td><i class="sw" style="background:rgb(255,0,0)"></i>Red</td></tr>
+<tr><td>Below 10 lux</td><td>Brightness 20 of 255</td></tr>
+<tr><td>1000 lux and up</td><td>Full brightness, with four steps in between</td></tr>
+<tr><td>Humidity reaches 70%</td><td>Mist on, until it drops below 65%</td></tr>
+</tbody></table></div>
+<p>The gap between 65% and 70% keeps the nebuliser from switching on and off when the humidity hovers around the threshold.</p>
 """
   image = "assets/img/projects/telepathic-jar-built.jpg"
-  caption = "The finished pair, one lit from the internal ring."
+  caption = "Both jars during assembly, one with its ring lit."
 
   [[project.section]]
-  heading = "Ambient systems have to make failure legible"
+  heading = "Weather mode"
   body = """
-The first firmware reconnected silently whenever the link dropped, which produced the worst possible
-ambiguity for a calm-technology object: a jar sitting quietly could mean <em>it is calm where they
-are</em> or <em>the connection is gone</em>. Those are opposite messages rendered identically. The
-shipped version adds periodic reconnection with explicit status reporting, so an unreachable partner
-looks different from a peaceful one. For a device whose whole point is being glanced at rather than
-read, an unreadable failure state is not a minor bug.
+A short press on the button switches the jar from its partner's sensors to the weather in a chosen city, fetched every ten minutes. Here the weather text picks the colour: blue for rain, grey for fog or haze, near-white for snow. Clear skies go from pale blue to amber as the temperature rises. Rain, snow, fog and haze turn the mist on.
+"""
+
+  [[project.section]]
+  heading = "When the connection drops"
+  body = """
+The first version tried to reconnect the moment the link failed. The current one retries every seven seconds and reports on the ring: two red flashes when it can't reach the broker, one teal flash when it is back. Both jars need to be online at the same time. If the other one is switched off, the ring keeps the last colour it received.
 """
 
 
 [[project]]
 slug     = "news-tapestry"
 name     = "The Spirit of the Digital Age: An Animated Tapestry of News"
-tagline  = "Live news, classified in the browser, sets the conditions under which a cellular automaton grows."
+tagline  = "A cellular automaton driven by the sentiment of live news stories, classified in the browser."
 kind     = "visualisation"
 year     = "2025"
-role     = "Concept · Code · Visual mapping"
-tags     = ["Sentiment analysis", "Cellular automata", "Transformers.js", "p5.js"]
+built    = ["p5.js", "Transformers.js", "NewsAPI"]
 image    = "assets/img/projects/news-tapestry.jpg"
 card     = "assets/img/projects/news-tapestry-card.jpg"
-featured = true
 links    = { video = "https://youtu.be/wCdlqLWAuVU", code = "https://github.com/ziyuan509/Realtime-news-emotion" }
 # 只写代码里真实存在的行为。PDF 说情绪会改变 CA 的「生命规则」，
-# 但代码里规则是固定的 HighLife，情绪改的是运行条件——页面按代码写。
+# 但代码里规则是固定的 HighLife，情绪改的是运行条件，页面按代码写。
 # 表格里的新闻标题是转述，不是原文引用。
 lead     = """
-A live news feed rendered as a woven surface. Each story is classified in the browser by a sentiment
-model, and the result does not choose an image — it sets the conditions under which a cellular automaton
-grows. Upbeat coverage weaves fast, dense and luminous; bleak coverage thins out, slows down and stops
-renewing itself. The rule underneath never changes. What the piece ends up showing most clearly is not
-the mood of the news but what a sentiment model actually listens to.
+A sentiment model in the browser classifies live news stories, and the score sets the conditions for a cellular automaton. Positive stories grow fast, dense and bright. Negative ones are sparse and slow. The automaton's rule stays the same throughout. In the end the piece showed more about the sentiment model than about the news, which is what the last section covers.
 """
-facts = [
-  { icon = "sensing", label = "Input",     value = "Live US top stories from NewsAPI, one per step" },
-  { icon = "code",    label = "Model",     value = "Quantised DistilBERT (SST-2), run client-side with Transformers.js" },
-  { icon = "layers",  label = "Mapping",   value = "Five bands → tempo, seeding, mutation, trail, glow" },
-  { icon = "display", label = "Rendering", value = "p5.js · HighLife (B36/S23) on a wrapping grid" },
+spec = [
+  ["My part",   "Concept, code, visual mapping"],
+  ["Input",     "US top stories from NewsAPI, one at a time"],
+  ["Model",     "DistilBERT fine-tuned on SST-2, quantised, run client-side with Transformers.js"],
+  ["Automaton", "HighLife (B36/S23) on a wrapping grid, drawn with p5.js"],
 ]
 
   [[project.section]]
-  heading = "A binary model on a continuous axis"
+  heading = "From text to score"
   body = """
-The reader steps through stories with a single control. Each step pulls the next story from NewsAPI and
-classifies its text — the opening paragraph where the API supplies one, otherwise headline and standfirst —
-with a DistilBERT model fine-tuned on SST-2, loaded through Transformers.js and run entirely in the page.
-SST-2 is a two-class task, so the model returns a label and a probability rather than a position on a
-scale. The score folds the two into one axis: the label picks the side, the probability picks the distance
-from the centre, softened by an exponent of 1.5 and capped at 0.1 and 0.9 so that no single story reads
-as absolute.
-<br><br>
-The mapping has a consequence worth stating plainly. A two-class model never answers <em>neither</em>:
-its winning probability is always at least 0.5, so a positive label lands between 0.64 and 0.9 and a
-negative one between 0.1 and 0.36. The neutral band exists in the mapping, but only a failed
-classification ever reaches it. The visualisation is always taking a side.
+One button steps through the stories. Each press takes the next story from NewsAPI and classifies its text: the opening paragraph if the API supplies one, otherwise the headline and description. SST-2 has two classes, so the model returns a label and a probability, and the code combines them into one score. The label picks the side. The probability sets the distance from 0.5, softened with an exponent of 1.5 and capped at 0.1 and 0.9.
+<p>A two-class model can't answer “neutral”. The winning probability is always at least 0.5, so positive scores land between 0.64 and 0.9 and negative ones between 0.1 and 0.36. The neutral band exists in the code, but only a failed classification reaches it.</p>
 """
   code = """const confidence = Math.pow(sentiment.score, 1.5);
 if (sentiment.label === 'POSITIVE') {
@@ -266,20 +236,12 @@ if (sentiment.label === 'POSITIVE') {
 } else {
   score = 0.5; // Neutral
 }"""
-  code_lang = "sentiment.js — folding label and probability into one score"
+  code_note = "sentiment.js, combining label and probability into one score."
 
   [[project.section]]
-  heading = "One rule, five regimes"
+  heading = "The rule"
   body = """
-The automaton runs HighLife — a dead cell is born with three or six live neighbours, a live one survives
-with two or three — on a grid that wraps at its edges, so a pattern leaving one side re-enters from the
-other instead of dying against a wall. That rule is fixed. Sentiment never rewrites it; it changes the
-conditions the rule runs under. The one place sentiment reaches inside a generation is mutation: every
-cell the rule leaves dead gets a small, band-dependent chance of igniting on its own.
-<br><br>
-Holding the rule constant is what makes the bands comparable. If each band ran different physics, the
-five states would be five unrelated animations and the difference between them would carry no meaning.
-With one rule, a change in tempo or density reads as the same system under different weather.
+The automaton runs HighLife. A dead cell is born with three or six live neighbours, and a live cell survives with two or three. The grid wraps at its edges. Sentiment never changes this rule. The only sentiment-dependent step inside a generation is mutation, which gives every cell the rule leaves dead a small chance of coming alive.
 """
   code = """if (state == 0 && (neighbors == 3 || neighbors == 6)) {
   next[i][j] = 1;
@@ -291,179 +253,129 @@ With one rule, a change in tempo or density reads as the same system under diffe
 if (next[i][j] == 0 && random(1) < visParams.mutationRate) {
   next[i][j] = 1;
 }"""
-  code_lang = "sketch.js — the fixed rule, then the only sentiment-dependent step"
+  code_note = "sketch.js, one cell in one generation."
 
   [[project.section]]
-  heading = "What each band changes"
+  heading = "What the score changes"
   body = """
-Each band sets five parameters. <em>Step</em> is how many frames pass between generations.
-<em>Seed</em> is how much of the grid is alive when a new story arrives and the grid is re-seeded.
-<em>Wash</em> is the opacity of the dark layer painted over the whole canvas every frame: low values let
-dead cells linger as afterimages, high values erase them almost at once. <em>Glow</em> draws a
-translucent halo behind each live cell.
-<div class="ptable"><table>
+<em>Step</em> is the number of frames between generations. <em>Seed</em> is the share of cells alive when a new story arrives and the grid is refilled. <em>Wash</em> is the opacity (out of 255) of the dark layer painted over the canvas every frame, so a low value lets dead cells linger as afterimages. <em>Glow</em> is the opacity of a halo behind each live cell. With mutation at zero, the lowest band can only settle into still lifes and oscillators.
+<div class="scroll"><table id="bands">
 <thead><tr><th>Band</th><th class="n">Score</th><th class="n">Step</th><th class="n">Seed</th><th class="n">Mutation</th><th class="n">Wash</th><th class="n">Glow</th></tr></thead>
 <tbody>
-<tr><td class="band"><span class="sw" style="background:rgb(255,223,0)"></span>Very positive</td><td class="n">≥ 0.8</td><td class="n">3 fr</td><td class="n">40%</td><td class="n">0.5%</td><td class="n">20</td><td class="n">30</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(0,255,127)"></span>Positive</td><td class="n">0.6–0.8</td><td class="n">5 fr</td><td class="n">30%</td><td class="n">0.2%</td><td class="n">35</td><td class="n">15</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(100,149,237)"></span>Neutral</td><td class="n">0.4–0.6</td><td class="n">8 fr</td><td class="n">25%</td><td class="n">0.1%</td><td class="n">40</td><td class="n">—</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(220,20,60)"></span>Negative</td><td class="n">0.2–0.4</td><td class="n">12 fr</td><td class="n">20%</td><td class="n">0.05%</td><td class="n">50</td><td class="n">—</td></tr>
-<tr><td class="band"><span class="sw" style="background:rgb(75,0,130)"></span>Very negative</td><td class="n">&lt; 0.2</td><td class="n">20 fr</td><td class="n">15%</td><td class="n">0</td><td class="n">60</td><td class="n">—</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(255,223,0)"></i><span>Very positive</span></th><td class="n">0.8 and up</td><td class="n">3</td><td class="n">40%</td><td class="n">0.5%</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(0,255,127)"></i><span>Positive</span></th><td class="n">0.6–0.8</td><td class="n">5</td><td class="n">30%</td><td class="n">0.2%</td><td class="n">35</td><td class="n">15</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(100,149,237)"></i><span>Neutral</span></th><td class="n">0.4–0.6</td><td class="n">8</td><td class="n">25%</td><td class="n">0.1%</td><td class="n">40</td><td class="n">0</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(220,20,60)"></i><span>Negative</span></th><td class="n">0.2–0.4</td><td class="n">12</td><td class="n">20%</td><td class="n">0.05%</td><td class="n">50</td><td class="n">0</td></tr>
+<tr><th scope="row"><i class="sw" style="background:rgb(75,0,130)"></i><span>Very negative</span></th><td class="n">below 0.2</td><td class="n">20</td><td class="n">15%</td><td class="n">0</td><td class="n">60</td><td class="n">0</td></tr>
 </tbody></table></div>
-Read together, the parameters pull the same way. Positive coverage is fast, crowded, self-renewing and
-leaves light behind it. Negative coverage is slow and sparse, and at the bottom band, with mutation at
-zero, nothing new can arise: the grid can only settle into still lifes and oscillators and stay there.
 """
   image = "assets/img/projects/news-tapestry-levels.jpg"
-  caption = "Four of the five bands, each a frame from the running system: very negative and negative above, positive and very positive below. Neutral is missing because the model never produced it."
+  caption = "Frames from the project: very negative and negative (top), positive and very positive (bottom)."
+  live = "highlife"
+  live_caption = "The automaton running with the project's rule, parameters and colours, without the news feed. Pick a band in the table to switch."
 
   [[project.section]]
-  heading = "The model hears the framing, not the event"
+  heading = "What the model reads"
   body = """
-Run against live coverage, the system's most legible output turned out to be a portrait of the
-classifier. SST-2 is built from film-review sentences, and the model scores news the way it would score
-a review: by the valence of the wording, not the weight of what happened. A rally in US stocks, written
-in the language of earnings, comes out as bleak as a credit scare. A military strike that left survivors,
-and a missile parade framed as a party anniversary, come out positive.
-<div class="ptable"><table>
-<thead><tr><th>Story</th><th>Band</th><th class="n">Score</th><th class="n">Conf.</th></tr></thead>
+SST-2 is built from sentences in film reviews, and the model scores news the way it would score a review: by how it is worded. A rise in US stocks scores almost as low as a credit scare. A military strike that left survivors, and a missile parade framed as a party anniversary, both come out positive.
+<div class="scroll"><table>
+<thead><tr><th>Story (paraphrased)</th><th>Source</th><th class="n">Score</th><th class="n">Confidence</th></tr></thead>
 <tbody>
-<tr><td>Asian stocks slide on US lending fears<span class="src">Bloomberg</span></td><td>Very negative</td><td class="n">0.10</td><td class="n">99.6%</td></tr>
-<tr><td>Two NFL rookies praised as “psychopaths”<span class="src">New York Post</span></td><td>Very negative</td><td class="n">0.11</td><td class="n">98.4%</td></tr>
-<tr><td>US stock futures rise on strong bank earnings<span class="src">CNBC</span></td><td>Very negative</td><td class="n">0.12</td><td class="n">96.8%</td></tr>
-<tr><td>Streaming series casts its next villain<span class="src">Variety</span></td><td>Negative</td><td class="n">0.27</td><td class="n">69.9%</td></tr>
-<tr><td>US strike on a boat in the Caribbean leaves survivors<span class="src">CBS News</span></td><td>Positive</td><td class="n">0.77</td><td class="n">76.9%</td></tr>
-<tr><td>North Korea parades a new ICBM for the ruling party’s 80th<span class="src">CNN</span></td><td>Very positive</td><td class="n">0.87</td><td class="n">95.2%</td></tr>
-<tr><td>Pop star hits back at her ex-husband’s memoir<span class="src">Yahoo News UK</span></td><td>Very positive</td><td class="n">0.88</td><td class="n">97.0%</td></tr>
+<tr><td>Asian stocks slide on US lending fears</td><td>Bloomberg</td><td class="n">0.10</td><td class="n">99.6%</td></tr>
+<tr><td>Two NFL rookies praised as “psychopaths”</td><td>New York Post</td><td class="n">0.11</td><td class="n">98.4%</td></tr>
+<tr><td>US stock futures rise on strong bank earnings</td><td>CNBC</td><td class="n">0.12</td><td class="n">96.8%</td></tr>
+<tr><td>Streaming series casts its next villain</td><td>Variety</td><td class="n">0.27</td><td class="n">69.9%</td></tr>
+<tr><td>US strike on a boat in the Caribbean leaves survivors</td><td>CBS News</td><td class="n">0.77</td><td class="n">76.9%</td></tr>
+<tr><td>North Korea parades a new ICBM for the ruling party’s 80th</td><td>CNN</td><td class="n">0.87</td><td class="n">95.2%</td></tr>
+<tr><td>Pop star hits back at her ex-husband’s memoir</td><td>Yahoo News UK</td><td class="n">0.88</td><td class="n">97.0%</td></tr>
 </tbody></table></div>
-Two things follow. A confident score is not a correct one: the parade is read as very positive at 95%.
-And the gap between the tone a model hears and the event a story reports is not only noise to engineer
-away — it says something about how the story was written. That gap is what
-<em>Dissonant Affect</em>, my current research project, takes up as design material: setting the
-affective reading beside the framing so that readers can see where the two diverge.
+<p>The parade scores 0.87 at 95% confidence, so confidence says little about whether a reading makes sense. My current project, <em>Dissonant Affect</em>, works with this gap. It puts the model's emotional reading next to the framing of the story, so readers can see where the two differ.</p>
 """
   image = "assets/img/projects/news-tapestry-readings.jpg"
-  caption = "Two readings from the running system. A casting announcement scores negative; a missile parade scores very positive, at 95% confidence."
+  caption = "Two readings from the running project. A casting announcement scores negative and a missile parade scores very positive."
 
 
 [[project]]
 slug     = "touch-it"
 name     = "TOUCH IT!"
-tagline  = "A passive accessory that moves the contact point off the screen so your hand stops hiding the target."
+tagline  = "An unpowered accessory for tapping and swiping a touchscreen from beside it, so your hand doesn't cover the content."
 kind     = "device"
 year     = "2024"
-role     = "Hardware · Software · UX"
-tags     = ["Swift", "Capacitive sensing", "Mobile interaction"]
+built    = ["capacitive electrodes", "Swift", "UIKit"]
 image    = "assets/img/projects/touch-it.jpg"
 card     = "assets/img/projects/touch-it-card.jpg"
-featured = true
 lead     = """
-Metal tines, laid out like a kalimba, act as extended electrodes against a touchscreen. A tap or a
-swipe across them still registers, but the hand never crosses the display. No battery, no pairing,
-nothing to charge. The work became a CHI 2026 workshop paper.
+Metal tines, laid out like a kalimba, act as extended electrodes on a touchscreen. Taps and swipes across them still register, but the hand stays off the display. There is no battery and nothing to pair. The work became a <a href="/publications.html">CHI 2026 workshop paper</a>.
 """
-facts = [
-  { icon = "hand",     label = "Problem",   value = "Occlusion is an input error, not just a view one" },
-  { icon = "hardware", label = "Hardware",  value = "Linear electrodes on insulated PET, unpowered" },
-  { icon = "code",     label = "Software",  value = "Swift / UIKit gesture prototype" },
-  { icon = "sensing",  label = "Principle", value = "Extending the capacitive contact off-screen" },
+spec = [
+  ["My part",   "Hardware, software, UX"],
+  ["Hardware",  "Linear electrodes on insulated PET, unpowered"],
+  ["Software",  "Gesture prototype in Swift and UIKit"],
+  ["Principle", "Moves the capacitive contact off the screen"],
 ]
 
   [[project.section]]
-  heading = "Occlusion is an input problem"
+  heading = "What occlusion does to input"
   body = """
-The obvious cost of a finger on glass is that it hides what is underneath. The less obvious one is that
-it corrupts the input itself: a finger covering a key disturbs capacitive sensing, the detected centroid
-shifts, and the system resolves to the wrong target. That is why <em>bucket</em> comes out as
-<em>bucked</em> — k and l are adjacent, and the contact patch straddles both. Treating this as a display
-problem leads to bigger targets. Treating it as an input problem leads to moving the contact.
+A finger on the glass hides what is under it. It also affects the input itself. The finger disturbs capacitive sensing, the detected centre point shifts, and the system can pick the wrong target, typically a neighbouring key. Enlarging the targets is the usual fix. This project moves the contact off the screen.
 """
 
   [[project.section]]
-  heading = "Encoding direction in the electrode geometry"
+  heading = "Electrode geometry"
   body = """
-A capacitive screen needs a fingertip-sized conductor on its surface, so the accessory supplies one —
-just not the finger. Several linear electrodes contact the glass while the hand rests off to the side,
-and their spacing and width do the work of encoding a gesture: sliding across tines of one pitch reads
-as a vertical swipe, across another as horizontal. The narrow segment sits under the finger, the wider
-one against the screen, with an insulating layer keeping the two touch surfaces from shorting into a
-single ambiguous blob.
+A capacitive screen needs a conductor about the size of a fingertip on its surface. The accessory provides one, so the finger doesn't have to. Several linear electrodes rest on the glass, and the finger runs across their other ends beside the phone. Touching them in sequence moves the contact point, which the screen reads as a swipe. One piece handles vertical swipes and another horizontal ones. Each strip is narrow on the finger side and wide on the screen side, with an insulating PET sheet underneath.
 """
   image = "assets/img/projects/touch-it-mapping.jpg"
-  caption = "How the geometry maps to gestures, and which segment goes where."
+  caption = "The two pieces on a phone, and which end of a strip goes where."
 
   [[project.section]]
-  heading = "Disambiguating tap from drag, and the platform limit"
+  heading = "iOS prototype"
   body = """
-The iOS prototype is written in Swift on UIKit. Gesture recognition classifies the incoming signal into
-tap or swipe against a threshold, a cursor is drawn where the contact resolves, and a stored previous
-position carries the cursor across gestures so a swipe resumes where the last one ended rather than
-snapping back. The honest limit is the platform: a genuinely system-wide emulated pointer needs a
-jailbroken device, so the prototype demonstrates the interaction inside its own application rather than
-across iOS.
+The prototype classifies the incoming signal as a tap or a swipe against a threshold and draws a cursor where the contact resolves. It stores the previous position, so a new swipe continues from where the last one ended. A system-wide pointer would need a jailbroken device, so the prototype only works inside its own app.
 """
   image = "assets/img/projects/touch-it-software.jpg"
-  caption = "The software prototype running against the physical accessory."
+  caption = "The software prototype running with the physical accessory."
 
 
 [[project]]
 slug     = "dislocation"
 name     = "Dislocation Communication"
-tagline  = "A two-player game that turns a therapy model into something you operate rather than read about."
+tagline  = "A two-player game for a parent and a child, built on the Satir iceberg model."
 kind     = "game"
 year     = "2023"
-role     = "UX Design · Game Design · Research"
-tags     = ["Unreal Engine", "Narrative design", "Mental health"]
+built    = ["Unreal Engine 5", "two players online"]
 image    = "assets/img/projects/dislocation.jpg"
 card     = "assets/img/projects/dislocation-card.jpg"
-featured = true
 links    = { video = "https://youtu.be/l0Uwg_d7UwY" }
 lead     = """
-An emotional narrative game for a parent and a child in a single-parent family, built on the Satir
-family therapy model. One player describes a real conflict; the other has to investigate what sits
-underneath it. The interaction design question was how to make somebody else's interior state into
-something you actively probe rather than something you assume.
+A narrative game for a parent and a child in a single-parent family, based on the Satir model of family therapy. The two players move around a run-down house, repair what is broken in it, and use the repairs to talk about real conflicts.
 """
-facts = [
-  { icon = "people",  label = "Players",   value = "Two, asymmetric roles, played together online" },
-  { icon = "layers",  label = "Model",     value = "Satir iceberg, as an interaction not a metaphor" },
-  { icon = "display", label = "Feedback",  value = "World state, not score" },
-  { icon = "time",    label = "Structure", value = "Three chapters" },
+spec = [
+  ["My part", "UX design, game design, research"],
+  ["Players", "Two, online"],
+  ["Length",  "Three chapters"],
+  ["Engine",  "Unreal Engine 5, with a mobile control layout"],
 ]
 
   [[project.section]]
-  heading = "Turning the iceberg into an instrument"
+  heading = "The iceberg searchlight"
   body = """
-Satir's iceberg holds that beneath surface emotions — anger, withdrawal — sit unmet longings for safety,
-recognition, belonging. As a diagram it is something you nod at. The game makes it operable: one player
-describes an event, the system produces a layered reading of it, and the other player uses an
-<em>iceberg searchlight</em> to step down through surface emotion, to the layer beneath, to the longing
-at the bottom.
-<br><br>
-The design claim is in the verb. Reading a description of someone's feelings is passive and easy to
-skip; having to aim an instrument at each layer in turn makes the other person's interior state a thing
-you investigate. Comprehension becomes an action with a cost, which is what makes it register.
+In Satir's iceberg model, surface emotions such as anger or withdrawal sit above unmet longings for safety and recognition. In the game, one player describes an event and the system generates a layered reading of it. The other player uses the <em>iceberg searchlight</em> to go through the layers one at a time.
+<p>In the example below, a child has slammed the door after being told that painting will hurt their grades. The surface layer is anger. Under it is the thought that a hobby shouldn't be banned over grades, and at the bottom is the wish to have the choice respected.</p>
 """
   image = "assets/img/projects/dislocation-iceberg.jpg"
-  caption = "The iceberg searchlight: surface emotion, layered emotion, and the longing underneath."
+  caption = "Describing an event (left) and reading it layer by layer (right)."
 
   [[project.section]]
-  heading = "Asymmetry as the mechanism"
+  heading = "Broken items"
   body = """
-The two players never hold the same information. One authors the event, the other interrogates it, and
-they swap. That asymmetry is the point — it reproduces the actual condition of the relationship, where
-each side has privileged access to their own experience and none to the other's, and it forces the
-exchange the game exists to produce. A symmetric design would have let both players stay in their own
-account of what happened.
+Players can leave a message inside a broken object in the house. The other player finds the object, sees what is wrong with it, and the conversation starts there. The system points out communication postures such as blaming. The object is repaired once the two of them are communicating congruently, Satir's term for saying what you actually feel.
 """
 
   [[project.section]]
-  heading = "Repair as state rather than score"
+  heading = "Repairing the house"
   body = """
-Progress is not a number. Completing a chapter's challenge restores the scene: a room that began damaged
-is put back together. Using world state as the readout means neither player is told they did well —
-they see it, in a shared space they both occupy. It also avoids the failure mode of scoring an emotional
-exchange, which would have made the game something you can lose at.
+When a chapter's challenge is complete, the whole scene goes from broken to new. Both players can see how far they have come by looking at the house they share. The last step is a communication test that both have to pass.
 """
   image = "assets/img/projects/dislocation-restore.jpg"
-  caption = "Before and after: the space carries the progress."
+  caption = "The house before and after the chapter 1 repairs."

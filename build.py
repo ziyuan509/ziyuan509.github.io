@@ -39,12 +39,12 @@ OUT = ROOT / "docs"
 
 # 导航栏全量定义。想换成中文标签，改这里的第一个元素即可。
 NAV = [
-    ("about", "index.html"),
-    ("publications", "publications.html"),
-    ("projects", "projects.html"),
-    ("cv", "cv.html"),
-    ("notes", "notes.html"),
-    ("games", "games.html"),
+    ("Home", "index.html"),
+    ("Publications", "publications.html"),
+    ("Projects", "projects.html"),
+    ("CV", "cv.html"),
+    ("Notes", "notes.html"),
+    ("Play notes", "games.html"),
 ]
 
 # 实际渲染用的导航。main() 会把没有内容的栏目（notes / games）剔掉——
@@ -103,111 +103,22 @@ def slugify(s: str) -> str:
     return re.sub(r"[\s_]+", "-", s) or "item"
 
 
-# ── 图标 ──────────────────────────────────────────────────────────────────
-# 统一 24×24 视框。除 GitHub 用官方描摹路径外，其余是同一套线性图标，
-# 保证整排图标的视觉重量一致。想换成品牌原生 logo，替换对应条目即可。
-
-_S = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-      'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
-      'aria-hidden="true">{}</svg>')
-_F = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{}</svg>'
-
-ICONS = {
-    "email": _S.format(
-        '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 7.2 12 13l8.8-5.8"/>'),
-    "scholar": _S.format(
-        '<path d="M12 4 2.5 9 12 14l9.5-5L12 4Z"/><path d="M6.5 11.3V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.7"/>'
-        '<path d="M21.5 9v5"/>'),
-    # 官方 mark 路径，务必保持在一行——跨行拼接会吞掉分段之间的空格
-    "github": _F.format(
-        '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'),
-    "orcid": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
-              '<circle cx="12" cy="12" r="9.2"/>'
-              '<text x="12" y="16.1" text-anchor="middle" font-size="9.4" font-weight="700" '
-              'font-family="system-ui,sans-serif" fill="currentColor" stroke="none">iD</text></svg>'),
-    "arxiv": _S.format(
-        '<path d="M6 3.2h7.5L19 8.7V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.2a1 1 0 0 1 1-1Z"/>'
-        '<path d="M13.3 3.4v5.4h5.4"/><path d="M8.6 13.2l5 5M13.6 13.2l-5 5"/>'),
-    "dblp": _S.format(
-        '<ellipse cx="12" cy="6.2" rx="7.2" ry="2.9"/><path d="M4.8 6.2v5.6c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6.2"/>'
-        '<path d="M4.8 11.8v5.6c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9v-5.6"/>'),
-    "cv": _S.format(
-        '<path d="M6 3.2h7.5L19 8.7V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.2a1 1 0 0 1 1-1Z"/>'
-        '<path d="M13.3 3.4v5.4h5.4"/><path d="M8.4 13.4h7.2M8.4 16.6h5"/>'),
-    "twitter": _S.format('<path d="M4 4l7.6 9.6L4.4 20M20 4l-7.4 8.2L20 20h-3.4L4 4h3.6"/>'),
-    "bluesky": _S.format(
-        '<path d="M12 10.6C10.5 7.6 6.9 4 4.8 4 3.2 4 2.7 5.3 2.7 6.8c0 1.6.7 5.4 1.2 6.3.8 1.5 2.4 1.8 4 1.6'
-        '-2.6.4-3.3 1.9-2 3.4 2.5 2.8 4.6-1.5 5.1-3 .5 1.5 2.6 5.8 5.1 3 1.3-1.5.6-3-2-3.4 1.6.2 3.2-.1 4-1.6'
-        '.5-.9 1.2-4.7 1.2-6.3 0-1.5-.5-2.8-2.1-2.8-2.1 0-5.7 3.6-7.2 6.6Z"/>'),
-    "mastodon": _S.format(
-        '<path d="M12 3.2c4.4 0 7.2 1.4 7.2 5.4 0 3.3.3 6.4-2.6 7.2-1.6.4-3.2.5-4.6.4"/>'
-        '<path d="M12 3.2C7.6 3.2 4.8 4.6 4.8 8.6c0 5.3-.3 9.6 7.2 11.4 2.6.6 4.9.4 6.6-.5"/>'
-        '<path d="M8.6 12.6V9.4a1.7 1.7 0 0 1 3.4 0v2M12 9.4a1.7 1.7 0 0 1 3.4 0v3.2"/>'),
-    "linkedin": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
-                 '<rect x="3" y="3" width="18" height="18" rx="3.4"/>'
-                 '<text x="12" y="16.1" text-anchor="middle" font-size="9" font-weight="700" '
-                 'font-family="system-ui,sans-serif" fill="currentColor" stroke="none">in</text></svg>'),
-    "youtube": _S.format(
-        '<rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6"/><path d="M10.4 9.4l5 2.6-5 2.6V9.4Z"/>'),
-    "itch": _S.format(
-        '<path d="M3.2 7.4 5.6 4h12.8l2.4 3.4"/><path d="M3.2 7.4V19a1 1 0 0 0 1 1h15.6a1 1 0 0 0 1-1V7.4"/>'
-        '<path d="M9 12.2h6M12 9.4v5.6"/>'),
-    "instagram": _S.format(
-        '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'
-        '<circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>'),
-    "rss": _S.format('<path d="M5 11.4A7.6 7.6 0 0 1 12.6 19M5 5.6A13.4 13.4 0 0 1 18.4 19"/>'
-                     '<circle cx="5.6" cy="18.4" r="1.4" fill="currentColor" stroke="none"/>'),
-}
-
-ICON_LABEL = {
-    "email": "Email", "scholar": "Google Scholar", "github": "GitHub", "orcid": "ORCID",
-    "arxiv": "arXiv", "dblp": "DBLP", "cv": "CV (PDF)", "twitter": "X / Twitter",
-    "bluesky": "Bluesky", "mastodon": "Mastodon", "linkedin": "LinkedIn",
-    "youtube": "YouTube", "itch": "itch.io", "instagram": "Instagram", "rss": "RSS",
-}
-
-THEME_ICONS = (
-    '<span data-icon="system">' + _S.format(
-        '<rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/>') + '</span>'
-    '<span data-icon="light">' + _S.format(
-        '<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2'
-        'M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>') + '</span>'
-    '<span data-icon="dark">' + _S.format(
-        '<path d="M20.4 13.6A8.4 8.4 0 1 1 10.4 3.6a6.6 6.6 0 0 0 10 10Z"/>') + '</span>'
-)
-
-# 详情页 facts 用的大号线性图标。统一 24 视框、1.4 描边，
-# 在 32px 上显示时线条不会糊。
-_L = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" '
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>')
-
-FACT_ICONS = {
-    "place":    _L.format('<path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/>'
-                          '<circle cx="12" cy="10.2" r="2.6"/>'),
-    "sensing":  _L.format('<circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/>'
-                          '<path d="M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/>'
-                          '<path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2"/><path d="M18.6 18.6a9.4 9.4 0 0 0 0-13.2"/>'),
-    "hardware": _L.format('<rect x="7" y="7" width="10" height="10" rx="1"/>'
-                          '<path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3'
-                          'M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/>'),
-    "code":     _L.format('<path d="M8.6 8.4 4.6 12l4 3.6M15.4 8.4l4 3.6-4 3.6M13.6 5.4l-3.2 13.2"/>'),
-    "people":   _L.format('<circle cx="9" cy="8.4" r="3.2"/><path d="M3.4 19.6a5.6 5.6 0 0 1 11.2 0"/>'
-                          '<path d="M16.2 6a3.2 3.2 0 0 1 0 6.4M17.4 15.2a5.6 5.6 0 0 1 3.2 4.4"/>'),
-    "layers":   _L.format('<path d="m12 3.2 8.4 4.4-8.4 4.4-8.4-4.4L12 3.2Z"/>'
-                          '<path d="m3.6 12 8.4 4.4 8.4-4.4M3.6 16.4 12 20.8l8.4-4.4"/>'),
-    "time":     _L.format('<circle cx="12" cy="12" r="8.6"/><path d="M12 6.8V12l3.4 2"/>'),
-    "display":  _L.format('<rect x="2.6" y="4.4" width="18.8" height="12.6" rx="1.4"/>'
-                          '<path d="M8.4 20.6h7.2M12 17.2v3.4"/>'),
-    "hand":     _L.format('<path d="M8.4 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/>'
-                          '<path d="M11.6 10.6V4.4a1.6 1.6 0 0 1 3.2 0v6.2"/>'
-                          '<path d="M14.8 11V7.2a1.6 1.6 0 0 1 3.2 0v7.4a6 6 0 0 1-6 6h-1a5 5 0 0 1-3.6-1.5l-3-3.1'
-                          'a1.6 1.6 0 0 1 2.3-2.3l1.7 1.6"/>'),
-}
-
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
 
-MENU_ICON = _S.format('<path d="M4 7h16M4 12h16M4 17h16"/>')
+SOCIAL_LABEL = {
+    "email": "Email", "scholar": "Google Scholar", "github": "GitHub", "orcid": "ORCID",
+    "arxiv": "arXiv", "dblp": "DBLP", "twitter": "X", "bluesky": "Bluesky",
+    "mastodon": "Mastodon", "linkedin": "LinkedIn", "youtube": "YouTube",
+    "itch": "itch.io", "instagram": "Instagram", "rss": "RSS",
+}
+
+# projects.toml 里 links 的键 → 页面上的链接文字。没列出来的直接用键名。
+LINK_LABEL = {"video": "Video (YouTube)", "code": "Source code (GitHub)", "play": "Play it on itch.io"}
+
+KIND_LABEL = {"installation": "Installation", "device": "Device", "game": "Game",
+              "visualisation": "Visualisation", "tool": "Tool", "research": "Research",
+              "other": "Project"}
 
 
 # ── Markdown ──────────────────────────────────────────────────────────────
@@ -315,16 +226,15 @@ def _mini_md(text: str) -> str:
 
 # 防止深色模式下的白屏闪烁：在 CSS 之前同步执行
 ANTI_FLASH = (
-    "<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('pw-theme');"
-    "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>"
+    "<script>try{var t=localStorage.getItem('pw-theme');"
+    "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 )
-
-ACCENT = "#6a3da8"   # 与 main.css 的 --accent 保持一致；改配色时两边一起改
 
 
 def shell(site: dict, *, title: str, active: str, body: str,
-          desc: str = "", path: str | None = None) -> str:
-    full_title = title if title == site["name"] else f"{title} · {site['name']}"
+          desc: str = "", path: str | None = None, script: str = "") -> str:
+    home = active == "index.html"
+    full_title = title if title == site["name"] else f"{title} - {site['name']}"
     description = desc or site.get("description", "")
     links = []
     for label, href in NAV_ACTIVE:
@@ -342,7 +252,7 @@ def shell(site: dict, *, title: str, active: str, body: str,
         head_extra.append(f'<link rel="canonical" href="{e(loc)}">')
         head_extra.append(f'<meta property="og:url" content="{e(loc)}">')
         if has_asset("assets/img/og.png"):
-            og = f"{site_url}/assets/img/og.png"
+            og = f"{site_url}/{stamp('assets/img/og.png').lstrip('/')}"
             head_extra.append(f'<meta property="og:image" content="{e(og)}">')
             head_extra.append('<meta name="twitter:card" content="summary_large_image">')
             head_extra.append(f'<meta name="twitter:image" content="{e(og)}">')
@@ -351,6 +261,17 @@ def shell(site: dict, *, title: str, active: str, body: str,
     if has_asset("assets/img/apple-touch-icon.png"):
         icons.append(f'<link rel="apple-touch-icon" href="{u("assets/img/apple-touch-icon.png")}">')
 
+    # 首页的姓名就是 h1；其他页面 h1 是页面标题，姓名只是回首页的链接
+    name = e(site["name"])
+    brand = (f'<h1 class="top__name">{name}</h1>' if home
+             else f'<p class="top__name"><a href="{u("index.html")}">{name}</a></p>')
+    today = date.today()
+    foot = [name]
+    if site.get("email"):
+        foot.append(f'<a href="mailto:{e(site["email"])}">{e(site["email"])}</a>')
+    if site.get("footer_note"):
+        foot.append(e(site["footer_note"]))
+
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -358,11 +279,11 @@ def shell(site: dict, *, title: str, active: str, body: str,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
-<meta name="author" content="{e(site['name'])}">
+<meta name="author" content="{name}">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{e(site['name'])}">
+<meta property="og:site_name" content="{name}">
 {chr(10).join(head_extra)}
 {chr(10).join(icons)}
 {ANTI_FLASH}
@@ -372,200 +293,192 @@ def shell(site: dict, *, title: str, active: str, body: str,
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="{u('index.html')}">{e(site['name'])}</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">{MENU_ICON}</button>
-    <div class="nav__links" id="navlinks">
-      {''.join(links)}
-      <button class="theme-toggle" type="button" data-state="system" aria-label="Toggle theme">{THEME_ICONS}</button>
-    </div>
-  </div>
-</nav>
+<header class="top">
+  {brand}
+  <nav aria-label="Site">{''.join(links)}</nav>
+</header>
 
 <main id="main">
 {body}
 </main>
 
 <footer class="foot">
-  <div class="wrap wrap--wide foot__inner">
-    <span>© {date.today().year} {e(site['name'])}</span>
-    {f"<span>{e(site['footer_note'])}</span>" if site.get('footer_note') else ''}
-    <span class="foot__updated">updated {date.today().isoformat()}</span>
-  </div>
+  <span>{", ".join(foot)}. Last updated {today.day} {MONTHS[today.month - 1]} {today.year}.</span>
+  <button class="theme" type="button" hidden>Colours: auto</button>
 </footer>
 
 <script src="{stamp('assets/js/site.js')}" defer></script>
+{f'<script src="{stamp(script)}" defer></script>' if script else ''}
 </body>
 </html>
 """
 
 
-def page_head(label: str, title: str, note: str = "", extra: str = "") -> str:
-    bits = [f'<header class="page-head"><span class="label">{e(label)}</span><h1>{e(title)}</h1>']
-    if note:
-        bits.append(f"<p>{note}</p>")
-    if extra:
-        bits.append(extra)
-    bits.append("</header>")
-    return "".join(bits)
-
-
 # ── 组件 ──────────────────────────────────────────────────────────────────
 
-def socials(site: dict) -> str:
-    items = []
-    for s in site.get("social", []):
-        kind = s.get("kind", "")
-        icon = ICONS.get(kind)
-        if not icon:
-            continue
-        label = ICON_LABEL.get(kind, kind)
-        items.append(
-            f'<a href="{e(u(s["url"]))}" title="{e(label)}" aria-label="{e(label)}"'
-            f'{" rel=\"me noopener\" target=\"_blank\"" if kind not in ("email", "cv") else ""}>{icon}</a>')
-    return f'<div class="socials">{"".join(items)}</div>' if items else ""
+def row(side: str, body: str, *, tag: str = "section", cls: str = "") -> str:
+    """全站唯一的版式：左边窄栏放标签，右边放内容。"""
+    return (f'<{tag} class="row{" " + cls if cls else ""}"><div class="row__side">{side}</div>'
+            f'<div>{body}</div></{tag}>')
 
 
-def thumb(rel: str, letter: str, cls: str) -> str:
-    if has_asset(rel):
-        return f'<img class="{cls}" src="{e(u(rel))}" alt="" loading="lazy">'
-    return f'<div class="{cls} {cls}--empty" aria-hidden="true">{e(letter[:1].upper())}</div>'
+def link(href: str, text: str) -> str:
+    """text 是已经转义过的 HTML。站外链接不强制开新标签页。"""
+    return f'<a href="{e(u(href))}">{text}</a>'
+
+
+def img(rel: str, *, alt: str = "", lazy: bool = True, cls: str = "") -> str:
+    if not has_asset(rel):
+        return ""
+    more = (f' class="{cls}"' if cls else "") + (' loading="lazy"' if lazy else "")
+    return f'<img src="{e(u(rel))}" alt="{e(alt)}"{size_attrs(rel)}{more}>'
+
+
+def size_attrs(rel: str) -> str:
+    """读 JPEG / PNG 头里的宽高写进标签，图片加载前浏览器就能留好位置，页面不跳。"""
+    data = (ROOT / rel.lstrip("/")).read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        return f' width="{w}" height="{h}"'
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data) and data[i] == 0xFF:
+            marker, size = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                h, w = int.from_bytes(data[i + 5:i + 7], "big"), int.from_bytes(data[i + 7:i + 9], "big")
+                return f' width="{w}" height="{h}"'
+            i += 2 + size
+    return ""
+
+
+def file_size(rel: str) -> str:
+    n = (ROOT / rel).stat().st_size
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{n // 1024} KB"
 
 
 def author_line(authors: list[str], me: str) -> str:
-    parts = [f"<b>{e(a)}</b>" if a.strip() == me.strip() else e(a) for a in authors]
-    return ", ".join(parts)
+    return ", ".join(f"<b>{e(a)}</b>" if a.strip() == me.strip() else e(a) for a in authors)
 
 
-def pill_links(links: dict) -> str:
-    return "".join(
-        f'<a class="pill" href="{e(u(v))}"{" target=\"_blank\" rel=\"noopener\"" if v.startswith("http") else ""}>{e(k)}</a>'
-        for k, v in links.items() if v)
+def pub_entry(p: dict, me: str, *, brief: bool = False) -> str:
+    """一篇论文。brief 用在首页：不带摘要和 BibTeX。"""
+    doi, pdf = p.get("doi", ""), p.get("pdf", "")
+    href = (f"https://doi.org/{doi}" if doi else pdf if has_asset(pdf)
+            else f"projects/{p['project']}.html" if p.get("project") else "")
+    title = link(href, e(p["title"])) if href else e(p["title"])
 
+    when = f'{MONTHS[int(p["month"]) - 1]} {p["year"]}' if p.get("month") else str(p.get("year", ""))
+    where = [f'<i>{e(p.get("venue", ""))}</i>', e(p.get("place", "")), e(when)]
+    if p.get("pages"):
+        where.append(f'pp. {e(p["pages"])}')
+    venue = ", ".join(x for x in where if x) + "."
+    if p.get("award"):
+        venue += f' <b>{e(p["award"].rstrip("."))}.</b>'
 
-def pub_entry(p: dict, me: str) -> str:
-    links = p.get("links", {}) or {}
-    award = f'<span class="award">{e(p["award"])}</span>' if p.get("award") else ""
-    venue_full = p.get("venue_full", "")
-    venue = (f'<em title="{e(venue_full)}">{e(p.get("venue", ""))}</em>' if venue_full
-             else f'<em>{e(p.get("venue", ""))}</em>')
+    links = []
+    if has_asset(pdf):
+        n = f'{p["pdf_pages"]} pages, ' if p.get("pdf_pages") else ""
+        links.append(f'{link(pdf, "PDF")} ({n}{file_size(pdf)})')
+    if doi:
+        links.append(link(f"https://doi.org/{doi}", f"doi:{e(doi)}"))
+    if p.get("project"):
+        links.append(link(f"projects/{p['project']}.html", "project page"))
 
-    # 切换钮留在按钮行里，抽屉放到行外面——靠 :has() 联动。
-    # 抽屉如果留在 <details> 内部，展开时会把整行挤散，按钮位置会跳。
-    toggles, drawers = [], []
-    if p.get("abstract"):
-        toggles.append('<details class="tgl tgl--abs">'
-                       '<summary><span class="pill">abs</span></summary></details>')
-        drawers.append(f'<div class="drawer drawer--abs">{e(p["abstract"].strip())}</div>')
-    if p.get("bibtex"):
-        toggles.append('<details class="tgl tgl--bib">'
-                       '<summary><span class="pill">bib</span></summary></details>')
-        drawers.append('<div class="drawer drawer--bib">'
-                       '<button class="copy-bib" type="button">copy</button>'
-                       f'<pre>{e(p["bibtex"].strip())}</pre></div>')
+    extra = ""
+    if not brief:
+        if p.get("abstract"):
+            extra += (f'<details><summary>Abstract</summary><p>{e(p["abstract"].strip())}</p></details>')
+        if p.get("bibtex"):
+            extra += (f'<details><summary>BibTeX</summary><div class="bib"><pre>{e(p["bibtex"].strip())}</pre></div></details>')
 
-    title_html = e(p["title"])
-    if links.get("page") or links.get("pdf") or links.get("doi"):
-        href = links.get("page") or links.get("pdf") or links.get("doi")
-        title_html = f'<a href="{e(u(href))}">{title_html}</a>'
-
-    when = e(p.get("year", ""))
-    if p.get("month"):
-        when = f'{MONTHS[int(p["month"]) - 1]} {when}'
-
+    fig = img(p.get("thumb", ""))
+    fig = (f'<a class="pub__fig" href="{e(u(href))}" tabindex="-1" aria-hidden="true">{fig}</a>' if href and fig
+           else f'<div class="pub__fig">{fig}</div>')
     return f"""<article class="pub">
-  {thumb(p.get("thumb", ""), p["title"], "pub__thumb")}
+  {fig}
   <div>
-    <h3 class="pub__title">{title_html}{award}</h3>
-    <div class="pub__authors">{author_line(p.get("authors", []), me)}</div>
-    <div class="pub__venue">{venue} · {when}</div>
-    <div class="pub__act">
-      <div class="pills">{pill_links(links)}{"".join(toggles)}</div>
-      {"".join(drawers)}
-    </div>
+    <h3>{title}</h3>
+    <p>{author_line(p.get("authors", []), me)}</p>
+    <p>{venue}</p>
+    {f'<p>{", ".join(links)}</p>' if links else ''}
+    {extra}
   </div>
 </article>"""
 
 
-def project_url(p: dict) -> str:
+def project_path(p: dict) -> str:
     """详情页地址。没写 slug 就从名字生成一个。"""
-    return u(f"projects/{p.get('slug') or slugify(p['name'])}.html")
+    return f"projects/{p.get('slug') or slugify(p['name'])}.html"
 
 
-def project_card(p: dict) -> str:
-    """列表页与首页共用的卡片。整张卡片指向详情页，外链留到详情页里。"""
-    tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p.get("tags", [])[:3])
-    href = project_url(p)
-    return f"""<article class="card">
-  <a class="card__media-link" href="{href}" tabindex="-1" aria-hidden="true">
-    {thumb(p.get("card") or p.get("image", ""), p["name"], "card__media")}
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="{href}">{e(p["name"])}</a></h3>
-    <p class="card__desc">{e(p.get("tagline", ""))}</p>
-    <div class="card__foot"><span class="tag">{e(p.get("year", ""))}</span>{tags}</div>
-  </div>
-</article>"""
+def project_meta(p: dict) -> str:
+    kind = KIND_LABEL.get(p.get("kind", "other"), "Project")
+    return e(", ".join([str(p.get("year", "")), kind.lower(), *p.get("built", [])]))
 
 
-def project_facts(p: dict) -> str:
-    facts = p.get("facts", [])
-    if not facts:
-        return ""
-    items = []
-    for f in facts:
-        icon = FACT_ICONS.get(f.get("icon", ""), FACT_ICONS["layers"])
-        items.append(f'<div class="fact"><span class="fact__icon">{icon}</span>'
-                     f'<span class="fact__label">{e(f.get("label", ""))}</span>'
-                     f'<span class="fact__value">{e(f.get("value", ""))}</span></div>')
-    return f'<div class="facts reveal">{"".join(items)}</div>'
+def project_item(p: dict) -> str:
+    """首页的作品索引：小图加一行说明，六个全列出来。"""
+    href = e(u(project_path(p)))
+    return (f'<li><a href="{href}" tabindex="-1" aria-hidden="true">{img(p.get("card", ""))}</a>'
+            f'<div><h3><a href="{href}">{e(p["name"])}</a></h3><p>{e(p.get("tagline", ""))}</p>'
+            f'<p class="small">{project_meta(p)}</p></div></li>')
+
+
+def project_work(p: dict) -> str:
+    """作品列表页：大图。"""
+    href = e(u(project_path(p)))
+    return (f'<article class="work"><a href="{href}" tabindex="-1" aria-hidden="true">{img(p.get("card", ""))}</a>'
+            f'<h2><a href="{href}">{e(p["name"])}</a></h2><p>{e(p.get("tagline", ""))}</p>'
+            f'<p class="small">{project_meta(p)}</p></article>')
 
 
 def project_sections(p: dict) -> str:
-    out = []
+    """正文各节。图和代码在一页内连续编号。"""
+    out, fig_n, code_n = [], 0, 0
     for sec in p.get("section", []):
-        media = ""
-        cap = f'<figcaption>{e(sec["caption"])}</figcaption>' if sec.get("caption") else ""
+        parts = [f'<section id="{slugify(sec["heading"])}"><h2>{e(sec["heading"])}</h2>']
+        # 正文第一段不写 <p>，后面的段落、表格直接写 HTML
+        body = sec.get("body", "").strip()
+        cut = re.search(r"<(p|div)\b", body)
+        head, rest = (body[:cut.start()], body[cut.start():]) if cut else (body, "")
+        parts.append(f"<p>{head.strip()}</p>{rest}")
 
-        if sec.get("video") and has_asset(sec["video"]):
-            poster = (f' poster="{e(u(sec["poster"]))}"'
-                      if has_asset(sec.get("poster", "")) else "")
-            # 自动循环播放的无声演示。开了「减少动效」的用户由 site.js 改成手动播放。
-            media = (f'<figure class="psec__fig"><video src="{e(u(sec["video"]))}"{poster} '
-                     f'autoplay muted loop playsinline preload="metadata"></video>{cap}</figure>')
-        elif has_asset(sec.get("image", "")):
-            media = (f'<figure class="psec__fig"><img src="{e(u(sec["image"]))}" alt="" '
-                     f'loading="lazy">{cap}</figure>')
-
-        code = ""
         if sec.get("code"):
-            label = (f'<figcaption>{e(sec["code_lang"])}</figcaption>'
-                     if sec.get("code_lang") else "")
-            code = (f'<figure class="psec__code"><pre><code>{e(sec["code"].strip())}</code></pre>'
-                    f'{label}</figure>')
+            code_n += 1
+            parts.append(f'<figure><pre><code>{e(sec["code"].strip())}</code></pre>'
+                         f'<figcaption><b>Listing {code_n}.</b> {e(sec.get("code_note", ""))}</figcaption></figure>')
 
-        out.append(f'<section class="psec reveal"><h2>{e(sec.get("heading", ""))}</h2>'
-                   f'<div class="psec__body">{sec.get("body", "").strip()}</div>'
-                   f'{code}{media}</section>')
-    return "".join(out)
+        media = ""
+        if has_asset(sec.get("video", "")):
+            poster = sec.get("poster", "")
+            ps = f' poster="{e(u(poster))}"{size_attrs(poster)}' if has_asset(poster) else ""
+            # 自动循环的无声演示。开了「减少动效」的用户由 site.js 改成手动播放。
+            media = (f'<video src="{e(u(sec["video"]))}"{ps} autoplay muted loop playsinline '
+                     f'preload="metadata"></video>')
+        elif has_asset(sec.get("image", "")):
+            media = img(sec["image"], alt=sec.get("caption", ""))
+        if media:
+            fig_n += 1
+            live = f' data-live="{e(sec["live"])}"' if sec.get("live") else ""
+            cap = f'<span>{e(sec.get("caption", ""))}</span>'
+            if live:
+                cap += f'<span data-live-caption hidden>{e(sec.get("live_caption", ""))}</span>'
+            parts.append(f'<figure{live}>{media}<figcaption><b>Figure {fig_n}.</b> {cap}</figcaption></figure>')
+        parts.append("</section>")
+        out.append("".join(parts))
+    return "\n".join(out)
 
 
 def play_entry(g: dict) -> str:
-    rating = "".join(f'<i class="{"on" if i < int(g.get("rating", 0)) else ""}"></i>' for i in range(5))
-    tags = " · ".join(g.get("tags", []))
-    lesson = ""
-    if g.get("lesson"):
-        lesson = f'<div class="play__lesson"><b>takeaway</b>{e(g["lesson"])}</div>'
-    return f"""<article class="play">
-  {thumb(g.get("cover", ""), g["title"], "play__cover")}
+    bits = [g.get("platform", ""), str(g.get("year", "")),
+            f'played {g["played"]}' if g.get("played") else "", *g.get("tags", [])]
+    lesson = f'<p><b>Takeaway:</b> {e(g["lesson"])}</p>' if g.get("lesson") else ""
+    return f"""<article class="pub">
+  <div class="pub__fig">{img(g.get("cover", ""))}</div>
   <div>
-    <div class="play__head">
-      <span class="play__title">{e(g["title"])}</span>
-      <span class="rating" role="img" aria-label="Rated {e(g.get("rating", 0))} out of 5">{rating}</span>
-      <span class="play__meta">{e(g.get("platform", ""))} · {e(g.get("year", ""))} · played {e(g.get("played", ""))}{" · " + e(tags) if tags else ""}</span>
-    </div>
-    <div class="play__take">{e(g.get("take", "").strip())}</div>
+    <h3>{e(g["title"])}</h3>
+    <p class="small">{e(", ".join(b for b in bits if b))}</p>
+    <p>{e(g.get("take", "").strip())}</p>
     {lesson}
   </div>
 </article>"""
@@ -603,228 +516,142 @@ def read_posts() -> list[dict]:
 
 # ── 各页面 ────────────────────────────────────────────────────────────────
 
+def post_list(posts: list[dict]) -> str:
+    items = "".join(f'<dt>{e(p["date"])}</dt><dd>{link("notes/" + p["slug"] + ".html", e(p["title"]))}<br>'
+                    f'{e(p["excerpt"])}</dd>' for p in posts)
+    return f'<dl class="dated">{items}</dl>'
+
+
 def render_index(site, pubs, projects, posts, news) -> str:
     me = site["name"]
+    links = [link(s["url"], SOCIAL_LABEL.get(s["kind"], e(s["kind"])))
+             for s in site.get("social", []) if s.get("url")]
+    pron = f'<p>{e(site["pronouns"])}</p>' if site.get("pronouns") else ""
+    paras = "".join(f"<p>{p}</p>" for p in site.get("bio", []))
 
-    initials = "".join(w[0] for w in me.split()[:2]).upper() or "?"
-    photo = (f'<img class="profile__photo" src="{e(u(site["photo"]))}" alt="{e(me)}">'
-             if has_asset(site.get("photo", "")) else
-             f'<div class="profile__photo profile__photo--empty" aria-hidden="true">{e(initials)}</div>')
-
-    contact = []
-    if site.get("email"):
-        contact.append(f'<div><span>✉</span><a href="mailto:{e(site["email"])}">{e(site["email"])}</a></div>')
-    if site.get("location"):
-        contact.append(f'<div><span>◎</span><span>{e(site["location"])}</span></div>')
-
-    bio = "".join(f"<p>{p}</p>" for p in site.get("bio", []))
-    aff = (f'<a href="{e(site["affiliation_url"])}">{e(site["affiliation"])}</a>'
-           if site.get("affiliation_url") else e(site.get("affiliation", "")))
-
-    news_html = "".join(
-        f'<div class="news__item"><div class="news__date">{e(n["date"])}</div>'
-        f'<div class="news__body">{n["text"]}</div></div>'
-        for n in news)
-
+    rows = [row(img(site.get("photo", ""), alt=me, lazy=False, cls="me") + pron,
+                f'{paras}<p class="links">{", ".join(links)}</p>', cls="row--me")]
+    if site.get("research_interests", "").strip():
+        rows.append(row("<h2>Research interests</h2>", f'<p>{site["research_interests"].strip()}</p>'))
+    if news:
+        items = "".join(f'<dt>{e(n["date"])}</dt><dd>{n["text"]}</dd>' for n in news)
+        rows.append(row("<h2>News</h2>", f'<dl class="dated">{items}</dl>'))
     sel = [p for p in pubs if p.get("selected")][:3]
-    feat = [p for p in projects if p.get("featured")][:3]
-
-    def section(title: str, more: str, inner: str, wrap_cls: str = "") -> str:
-        """空的板块整块不渲染——首页宁可短，也不要一排只有标题的空壳。"""
-        if not inner:
-            return ""
-        body = f'<div class="{wrap_cls}">{inner}</div>' if wrap_cls else inner
-        return (f'<section class="section"><div class="section__head"><h2>{e(title)}</h2>'
-                f'<a class="section__more" href="{u(more)}">All →</a></div>{body}</section>')
-
-    pubs_html = "".join(pub_entry(p, me) for p in sel)
-    proj_html = "".join(project_card(p) for p in feat)
-    posts_html = "".join(
-        f'<div class="post-item"><div class="post-item__date">{e(p["date"])}</div>'
-        f'<div><div class="post-item__title"><a href="{u("notes/" + p["slug"] + ".html")}">{e(p["title"])}</a></div>'
-        f'<div class="post-item__excerpt">{e(p["excerpt"])}</div></div></div>'
-        for p in posts[:3])
-
-    body = f"""<div class="wrap wrap--wide">
-  <div class="profile">
-    <aside class="profile__aside">
-      {photo}
-      <div class="profile__contact">{''.join(contact)}</div>
-    </aside>
-    <div class="profile__main">
-      <h1 class="profile__name">{e(me)}{f'<span class="pronouns">{e(site["pronouns"])}</span>' if site.get("pronouns") else ''}</h1>
-      <p class="profile__role">{e(site.get('role', ''))}{' · ' + aff if aff else ''}</p>
-      <div class="profile__bio">{bio}</div>
-      {socials(site)}
-    </div>
-  </div>
-
-  {f'<section class="section"><div class="section__head"><h2>Research Interests</h2></div><div class="ri">{site["research_interests"].strip()}</div></section>' if site.get("research_interests", "").strip() else ''}
-  {f'<section class="section"><div class="section__head"><h2>News</h2></div><div class="news">{news_html}</div></section>' if news_html else ''}
-  {section("Selected Publications", "publications.html", pubs_html)}
-  {section("Selected Projects", "projects.html", proj_html, "grid grid--3")}
-  {section("Recent Notes", "notes.html", posts_html, "post-list")}
-</div>"""
-    return shell(site, title=me, active="index.html", body=body)
+    if sel:
+        rows.append(row(f'<h2>Publications</h2><p>{link("publications.html", f"All {len(pubs)} papers")}</p>',
+                        "".join(pub_entry(p, me, brief=True) for p in sel)))
+    if projects:
+        rows.append(row(f'<h2>Projects</h2><p>{link("projects.html", "Larger pictures")}</p>',
+                        f'<ul class="index">{"".join(project_item(p) for p in projects)}</ul>'))
+    if posts:
+        rows.append(row(f'<h2>Notes</h2><p>{link("notes.html", "All notes")}</p>', post_list(posts[:3])))
+    return shell(site, title=me, active="index.html", body="\n".join(rows))
 
 
 def render_publications(site, pubs) -> str:
     me = site["name"]
-    years = sorted({p.get("year", 0) for p in pubs}, reverse=True)
-    blocks = []
-    for y in years:
-        entries = [p for p in pubs if p.get("year") == y]
-        blocks.append(f'<div class="year-head"><span>{e(y)}</span></div>'
-                      + "".join(pub_entry(p, me) for p in entries))
-    body = f"""<div class="wrap wrap--wide">
-  {page_head("publications", "Publications",
-             "%d papers. Entries marked <em>abs</em> / <em>bib</em> expand in place." % len(pubs))}
-  {"".join(blocks) or '<p class="empty">No publications yet.</p>'}
-</div>"""
-    return shell(site, title="Publications", active="publications.html", body=body)
-
-
-KIND_LABEL = {"installation": "Installation", "device": "Device", "game": "Game",
-              "visualisation": "Visualisation", "tool": "Tool", "research": "Research",
-              "other": "Project"}
+    rows = ['<h1 class="page-title">Publications</h1>']
+    for y in sorted({p.get("year", 0) for p in pubs}, reverse=True):
+        rows.append(row(f"<h2>{e(y)}</h2>", "".join(pub_entry(p, me) for p in pubs if p.get("year") == y)))
+    return shell(site, title="Publications", active="publications.html", body="\n".join(rows))
 
 
 def render_projects(site, projects) -> str:
-    """列表页：两列卡片，点进去看详情。"""
-    order = ["installation", "device", "game", "visualisation", "tool", "research", "other"]
-    names = {"installation": "Installations", "device": "Devices", "game": "Games",
-             "visualisation": "Visualisations", "tool": "Tools", "research": "Research",
-             "other": "Other"}
-    blocks = []
-    for kind in order:
-        items = [p for p in projects if p.get("kind", "other") == kind]
-        if not items:
-            continue
-        blocks.append(f'<section class="section"><div class="section__head"><h2>{names[kind]}</h2></div>'
-                      f'<div class="grid reveal">{"".join(project_card(p) for p in items)}</div></section>')
-    body = f"""<div class="wrap wrap--wide">
-  {page_head("projects", "Projects", "Installations, devices, games and visualisations. Each one opens onto a fuller write-up.")}
-  {"".join(blocks) or '<p class="empty">No projects yet.</p>'}
-</div>"""
+    body = (f'<h1 class="page-title">Projects</h1>\n'
+            f'<div class="works">{"".join(project_work(p) for p in projects)}</div>')
     return shell(site, title="Projects", active="projects.html", body=body)
 
 
 def render_project(site, p) -> str:
-    """单个作品的详情页。"""
-    links = p.get("links", {}) or {}
-    tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p.get("tags", []))
-    meta = " · ".join(x for x in (KIND_LABEL.get(p.get("kind", "other"), "Project"),
-                                  str(p.get("year", "")), p.get("role", "")) if x)
-    hero = ""
-    if has_asset(p.get("image", "")):
-        hero = (f'<div class="phero reveal"><img src="{e(u(p["image"]))}" alt=""></div>')
-    pills = pill_links(links)
+    """单个作品的详情页：左栏是返回链接和目录，右边是正文。"""
+    toc = "".join(f'<li><a href="#{slugify(s["heading"])}">{e(s["heading"])}</a></li>' for s in p.get("section", []))
+    spec = [["Year", str(p.get("year", ""))],
+            ["Type", KIND_LABEL.get(p.get("kind", "other"), "Project")], *p.get("spec", [])]
+    table = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in spec)
+    links = ", ".join(link(v, e(LINK_LABEL.get(k, k))) for k, v in (p.get("links") or {}).items() if v)
+    hero = img(p.get("image", ""), alt=p["name"], lazy=False)
+    live = {s["live"] for s in p.get("section", []) if s.get("live")}
 
-    body = f"""<div class="wrap wrap--wide">
-  <a class="pfloat" href="{u('projects.html')}" aria-label="Back to all projects">
-    {_S.format('<path d="M15 5 8 12l7 7"/>')}<span>Projects</span>
-  </a>
-  <p class="pback"><a href="{u('projects.html')}">← Projects</a></p>
-  <header class="phead">
-    <span class="label">{e(meta)}</span>
+    body = f"""<div class="row doc">
+  <nav class="doc__nav" aria-label="On this page"><a href="{u('projects.html')}">← All projects</a><ul>{toc}</ul></nav>
+  <article>
     <h1>{e(p["name"])}</h1>
-    <p class="phead__lead">{p.get("lead", p.get("tagline", "")).strip()}</p>
-    <div class="phead__foot">{tags}</div>
-    {f'<div class="pills">{pills}</div>' if pills else ''}
-  </header>
-  {hero}
-  {project_facts(p)}
-  <div class="psecs">{project_sections(p)}</div>
-  <p class="pback pback--end"><a href="{u('projects.html')}">← All projects</a></p>
+    <p>{p.get("lead", p.get("tagline", "")).strip()}</p>
+    {f'<p>{links}</p>' if links else ''}
+    {f'<div class="hero">{hero}</div>' if hero else ''}
+    <table class="spec"><tbody>{table}</tbody></table>
+    {project_sections(p)}
+  </article>
 </div>"""
     return shell(site, title=p["name"], active="projects.html", body=body,
-                 desc=p.get("tagline", ""),
-                 path=f"projects/{p.get('slug') or slugify(p['name'])}.html")
+                 desc=p.get("tagline", ""), path=project_path(p),
+                 script=f"assets/js/{live.pop()}.js" if live else "")
+
+
+def cv_logo(en: dict) -> str:
+    logo, dark = en.get("logo", ""), en.get("logo_dark", "")
+    if not has_asset(logo):
+        return '<div class="cv__logo"></div>'
+    if has_asset(dark):
+        # 有官方反白版就按主题换文件，比 CSS 滤镜保真，
+        # 也能做到「只翻文字、保留品牌色」这种混合处理。
+        pics = (f'<img class="on-light" src="{e(u(logo))}" alt="" loading="lazy">'
+                f'<img class="on-dark" src="{e(u(dark))}" alt="" loading="lazy">')
+    else:
+        pics = f'<img src="{e(u(logo))}" alt="" loading="lazy">'
+    return f'<div class="cv__logo{" flip" if en.get("logo_invert_dark") else ""}">{pics}</div>'
 
 
 def render_cv(site, cv) -> str:
-    blocks = []
+    rows = ['<h1 class="page-title">Curriculum vitae</h1>']
     for sec in cv.get("section", []):
         entries = sec.get("entry", [])
         # 整个栏目里只要有一条带 logo，就给所有行加上 logo 列，保证左边缘对齐
-        has_logo = any(has_asset(en.get("logo", "")) for en in entries)
-        rows = []
+        logos = any(has_asset(en.get("logo", "")) for en in entries)
+        body = ""
         for en in entries:
-            where = f'<span class="cv-row__where">{e(en["where"])}</span>' if en.get("where") else ""
-            note = f'<div class="cv-row__note">{e(en["note"])}</div>' if en.get("note") else ""
-            logo = ""
-            if has_logo:
-                inner = ""
-                if has_asset(en.get("logo", "")):
-                    if has_asset(en.get("logo_dark", "")):
-                        # 有官方反白版就按主题换文件——比 CSS 滤镜保真，
-                        # 也能做到「只翻文字、保留品牌色」这种混合处理。
-                        inner = (f'<img class="logo-light" src="{e(u(en["logo"]))}" alt="" loading="lazy">'
-                                 f'<img class="logo-dark" src="{e(u(en["logo_dark"]))}" alt="" loading="lazy">')
-                    else:
-                        inner = f'<img src="{e(u(en["logo"]))}" alt="" loading="lazy">'
-                cls = "cv-row__logo cv-row__logo--flip" if en.get("logo_invert_dark") else "cv-row__logo"
-                logo = f'<div class="{cls}" aria-hidden="true">{inner}</div>'
-            rows.append(f'<div class="cv-row">{logo}<div class="cv-row__when">{e(en.get("when", ""))}</div>'
-                        f'<div class="cv-row__what"><strong>{e(en.get("what", ""))}</strong>{where}{note}</div></div>')
-        cls = "cv-block cv-block--logos" if has_logo else "cv-block"
-        blocks.append(f'<section class="{cls}"><div class="section__head"><h2>{e(sec["title"])}</h2></div>'
-                      f'{"".join(rows)}</section>')
-
-    body = f"""<div class="wrap">
-  {page_head("curriculum vitae", "CV")}
-  {"".join(blocks) or '<p class="empty">No CV entries yet.</p>'}
-</div>"""
-    return shell(site, title="CV", active="cv.html", body=body)
+            plain = not (en.get("where") or en.get("note"))     # 技能那种只有一行的
+            text = f'<p>{e(en.get("what", ""))}</p>' if plain else f'<h3>{e(en.get("what", ""))}</h3>'
+            if en.get("where"):
+                text += f'<p>{e(en["where"])}</p>'
+            if en.get("note"):
+                text += f'<p class="small">{e(en["note"])}</p>'
+            body += (f'<div class="cv{" cv--logo" if logos else ""}{" cv--plain" if plain else ""}">{cv_logo(en) if logos else ""}'
+                     f'<div class="cv__when">{e(en.get("when", ""))}</div><div>{text}</div></div>')
+        rows.append(row(f'<h2>{e(sec["title"])}</h2>', body))
+    return shell(site, title="CV", active="cv.html", body="\n".join(rows))
 
 
 def render_notes(site, posts) -> str:
-    items = "".join(
-        f'<div class="post-item"><div class="post-item__date">{e(p["date"])}</div>'
-        f'<div><div class="post-item__title"><a href="{u("notes/" + p["slug"] + ".html")}">{e(p["title"])}</a></div>'
-        f'<div class="post-item__excerpt">{e(p["excerpt"])}</div></div></div>'
-        for p in posts)
-    body = f"""<div class="wrap">
-  {page_head("notes", "Notes", "Method, design observations, and things I have not figured out yet.")}
-  <div class="post-list">{items or '<p class="empty">No notes yet.</p>'}</div>
-</div>"""
-    return shell(site, title="Notes", active="notes.html", body=body)
+    return shell(site, title="Notes", active="notes.html",
+                 body='<h1 class="page-title">Notes</h1>\n' + row("", post_list(posts)))
 
 
 def render_post(site, post) -> str:
-    tags = "".join(f'<span class="tag">{e(t)}</span>' for t in post["tags"])
-    body = f"""<div class="wrap">
-  <header class="page-head">
-    <span class="label">{e(post["date"])}</span>
-    <h1>{e(post["title"])}</h1>
-    <div class="card__foot" style="margin-top:.75rem">{tags}</div>
-  </header>
-  <article class="prose">{post["html"]}</article>
-  <p style="margin-top:3rem"><a href="{u('notes.html')}">← Back to Notes</a></p>
-</div>"""
-    return shell(site, title=post["title"], active="notes.html", body=body,
+    tags = f'<p>{e(", ".join(post["tags"]))}</p>' if post["tags"] else ""
+    side = f'<p>{link("notes.html", "← All notes")}</p><p>{e(post["date"])}</p>{tags}'
+    return shell(site, title=post["title"], active="notes.html",
+                 body=row(side, f'<h1 class="page-title">{e(post["title"])}</h1><div class="prose">{post["html"]}</div>',
+                          tag="article"),
                  desc=post["excerpt"], path=f"notes/{post['slug']}.html")
 
 
 def render_404(site) -> str:
-    body = f"""<div class="wrap">
-  {page_head("404", "Page not found",
-             "That address does not exist — it may have moved, or the link may be wrong.")}
-  <div class="pills">{"".join(f'<a class="pill" href="{u(h)}">{e(l)}</a>' for l, h in NAV_ACTIVE)}</div>
-</div>"""
-    return shell(site, title="Page not found", active="", body=body, path="404.html")
+    links = ", ".join(link(h, e(l)) for l, h in NAV_ACTIVE)
+    return shell(site, title="Page not found", active="", path="404.html",
+                 body=f'<h1 class="page-title">Page not found</h1><p>There is nothing at this address. Try: {links}.</p>')
 
 
 def favicon_svg(site: dict) -> str:
-    """姓名首字母 + 强调色的方形图标，直角，跟站点一致。"""
+    """姓名首字母，黑底白字，直角。"""
     initials = "".join(w[0] for w in site["name"].split()[:2]).upper() or "?"
     size = 30 if len(initials) > 1 else 38
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        f'<rect width="64" height="64" fill="{ACCENT}"/>'
+        '<rect width="64" height="64" fill="#111"/>'
         f'<text x="32" y="32" fill="#fff" text-anchor="middle" '
-        f'dominant-baseline="central" font-family="Helvetica,Arial,sans-serif" '
-        f'font-size="{size}" font-weight="700" letter-spacing="-1">{e(initials)}</text>'
+        f'dominant-baseline="central" font-family="Verdana,Arial,sans-serif" '
+        f'font-size="{size}" font-weight="700">{e(initials)}</text>'
         '</svg>\n'
     )
 
@@ -863,12 +690,8 @@ def render_robots(site: dict) -> str:
 
 
 def render_games(site, plays) -> str:
-    body = f"""<div class="wrap">
-  {page_head("games", "Play Notes",
-             "Not reviews. What I took away from each one, as someone who makes games.")}
-  <div class="plays">{"".join(play_entry(g) for g in plays) or '<p class="empty">Nothing here yet.</p>'}</div>
-</div>"""
-    return shell(site, title="Play Notes", active="games.html", body=body)
+    return shell(site, title="Play notes", active="games.html",
+                 body='<h1 class="page-title">Play notes</h1>\n' + row("", "".join(play_entry(g) for g in plays)))
 
 
 # ── 主流程 ────────────────────────────────────────────────────────────────

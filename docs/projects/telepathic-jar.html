@@ -3,88 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telepathic Jar · Ziyuan Qu</title>
-<meta name="description" content="Two networked bottles that translate remote weather into light and mist instead of numbers.">
+<title>Telepathic Jar - Ziyuan Qu</title>
+<meta name="description" content="Two networked bottles that show each other&#x27;s weather as light and mist.">
 <meta name="author" content="Ziyuan Qu">
-<meta property="og:title" content="Telepathic Jar · Ziyuan Qu">
-<meta property="og:description" content="Two networked bottles that translate remote weather into light and mist instead of numbers.">
+<meta property="og:title" content="Telepathic Jar - Ziyuan Qu">
+<meta property="og:description" content="Two networked bottles that show each other&#x27;s weather as light and mist.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziyuan Qu">
 <link rel="canonical" href="https://ziyuanqu.dev/projects/telepathic-jar.html">
 <meta property="og:url" content="https://ziyuanqu.dev/projects/telepathic-jar.html">
-<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=1e66fc4d">
-<link rel="stylesheet" href="/assets/css/main.css?v=b7ee12cc">
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=348595e7">
+<link rel="stylesheet" href="/assets/css/main.css?v=576acbec">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="/index.html">Ziyuan Qu</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="nav__links" id="navlinks">
-      <a href="/index.html">about</a><a href="/publications.html">publications</a><a href="/projects.html" aria-current="page">projects</a><a href="/cv.html">cv</a>
-      <button class="theme-toggle" type="button" data-state="system" aria-label="Toggle theme"><span data-icon="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/></svg></span><span data-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span data-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 13.6A8.4 8.4 0 1 1 10.4 3.6a6.6 6.6 0 0 0 10 10Z"/></svg></span></button>
-    </div>
-  </div>
-</nav>
+<header class="top">
+  <p class="top__name"><a href="/index.html">Ziyuan Qu</a></p>
+  <nav aria-label="Site"><a href="/index.html">Home</a><a href="/publications.html">Publications</a><a href="/projects.html" aria-current="page">Projects</a><a href="/cv.html">CV</a></nav>
+</header>
 
 <main id="main">
-<div class="wrap wrap--wide">
-  <a class="pfloat" href="/projects.html" aria-label="Back to all projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Projects</span>
-  </a>
-  <p class="pback"><a href="/projects.html">← Projects</a></p>
-  <header class="phead">
-    <span class="label">Installation · 2025 · Concept · Hardware · Firmware</span>
+<div class="row doc">
+  <nav class="doc__nav" aria-label="On this page"><a href="/projects.html">← All projects</a><ul><li><a href="#pairing">Pairing</a></li><li><a href="#from-readings-to-light-and-mist">From readings to light and mist</a></li><li><a href="#weather-mode">Weather mode</a></li><li><a href="#when-the-connection-drops">When the connection drops</a></li></ul></nav>
+  <article>
     <h1>Telepathic Jar</h1>
-    <p class="phead__lead">Two bottles in two places. Each senses the weather where it stands and renders the other's conditions
-as colour, brightness and mist. Nothing is ever displayed as a number — the design question is what a
-system should <em>withhold</em> in order to stay in peripheral attention rather than demanding it.</p>
-    <div class="phead__foot"><span class="tag">IoT</span><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Calm technology</span></div>
-    <div class="pills"><a class="pill" href="https://youtu.be/Q9m8JZQBXWs" target="_blank" rel="noopener">video</a></div>
-  </header>
-  <div class="phero reveal"><img src="/assets/img/projects/telepathic-jar.jpg" alt=""></div>
-  <div class="facts reveal"><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></span><span class="fact__label">Hardware</span><span class="fact__value">ESP32-S3 · BME280 · BH1750 · NeoPixel ring · nebuliser</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2"/><path d="M18.6 18.6a9.4 9.4 0 0 0 0-13.2"/></svg></span><span class="fact__label">Transport</span><span class="fact__value">MQTT over TLS, symmetric publish/subscribe</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.4 4.6 12l4 3.6M15.4 8.4l4 3.6-4 3.6M13.6 5.4l-3.2 13.2"/></svg></span><span class="fact__label">Sources</span><span class="fact__value">Local sensors plus a live weather API</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.4" width="18.8" height="12.6" rx="1.4"/><path d="M8.4 20.6h7.2M12 17.2v3.4"/></svg></span><span class="fact__label">Rendering</span><span class="fact__value">Colour, brightness, mist density</span></div></div>
-  <div class="psecs"><section class="psec reveal"><h2>One firmware, two roles</h2><div class="psec__body">Both jars run identical firmware. What differentiates them is two strings set through a web
-configuration portal on first boot: its own device ID and its partner's. Every MQTT topic is derived
-from those, so jar A publishes to <code>telepathic_jar/JarA/data</code> and subscribes to
-<code>telepathic_jar/JarB/data</code>, and the pairing is symmetric by construction rather than by
-configuration discipline. Adding a third jar would mean changing the topic scheme, not the code that
-reads sensors.</div><figure class="psec__code"><pre><code>float temp  = bme.readTemperature();
+    <p>Two bottles in two places. Each one senses the temperature, light and humidity around it and shows the other's as colour, brightness and mist. There are no numbers on the object. You notice that the light has changed without having to read anything.</p>
+    <p><a href="https://youtu.be/Q9m8JZQBXWs">Video (YouTube)</a></p>
+    <div class="hero"><img src="/assets/img/projects/telepathic-jar.jpg" alt="Telepathic Jar" width="1600" height="800"></div>
+    <table class="spec"><tbody><tr><th scope="row">Year</th><td>2025</td></tr><tr><th scope="row">Type</th><td>Installation</td></tr><tr><th scope="row">My part</th><td>Concept, hardware, firmware</td></tr><tr><th scope="row">Controller</th><td>ESP32-S3</td></tr><tr><th scope="row">Sensors</th><td>BME280 (temperature, humidity), BH1750 (light)</td></tr><tr><th scope="row">Output</th><td>16-LED NeoPixel ring, ultrasonic nebuliser</td></tr><tr><th scope="row">Network</th><td>MQTT over TLS</td></tr><tr><th scope="row">Weather</th><td>Amap weather API</td></tr></tbody></table>
+    <section id="pairing"><h2>Pairing</h2><p>Both jars run the same firmware. On first boot, a web configuration portal asks for the jar's own ID and its partner's, and the MQTT topics are built from those two strings. Jar A publishes to <code>telepathic_jar/JarA/data</code> and subscribes to <code>telepathic_jar/JarB/data</code>, and jar B does the reverse. Every ten seconds a jar reads its sensors and publishes the values as JSON.</p><figure><pre><code>float temp  = bme.readTemperature();
 float hum   = bme.readHumidity();
 float light = lightMeter.readLightLevel();
 
 mqttClient.publish(topic_publish_p2p_data.c_str(), output_json.c_str());
-mqttClient.subscribe(topic_subscribe_p2p_data.c_str());</code></pre><figcaption>The read-and-publish loop, from the project write-up</figcaption></figure><figure class="psec__fig"><img src="/assets/img/projects/telepathic-jar-circuit.jpg" alt="" loading="lazy"><figcaption>One jar&#x27;s stack: environmental sensing, a controller, a light ring and a nebuliser.</figcaption></figure></section><section class="psec reveal"><h2>Curating the mapping, not reporting the data</h2><div class="psec__body">The system never shows a reading. Which colours the light is allowed to take, how bright it may get,
-and what makes the nebuliser fire are all authored decisions that map temperature, humidity, pressure,
-ambient light and live weather onto an atmosphere. Weather text from the API is matched to a base hue
-before temperature adjusts it, so <em>rain</em> and <em>cold rain</em> are related but distinguishable.
-The constraint that mattered was restraint: enough resolution to feel a change, not enough to invite
-reading it as a measurement.</div><figure class="psec__fig"><img src="/assets/img/projects/telepathic-jar-built.jpg" alt="" loading="lazy"><figcaption>The finished pair, one lit from the internal ring.</figcaption></figure></section><section class="psec reveal"><h2>Ambient systems have to make failure legible</h2><div class="psec__body">The first firmware reconnected silently whenever the link dropped, which produced the worst possible
-ambiguity for a calm-technology object: a jar sitting quietly could mean <em>it is calm where they
-are</em> or <em>the connection is gone</em>. Those are opposite messages rendered identically. The
-shipped version adds periodic reconnection with explicit status reporting, so an unreachable partner
-looks different from a peaceful one. For a device whose whole point is being glanced at rather than
-read, an unreadable failure state is not a minor bug.</div></section></div>
-  <p class="pback pback--end"><a href="/projects.html">← All projects</a></p>
+mqttClient.subscribe(topic_subscribe_p2p_data.c_str());</code></pre><figcaption><b>Listing 1.</b> Reading the sensors, then publishing to and subscribing from the paired topics (excerpt).</figcaption></figure><figure><img src="/assets/img/projects/telepathic-jar-circuit.jpg" alt="Wiring of one jar." width="1440" height="876" loading="lazy"><figcaption><b>Figure 1.</b> <span>Wiring of one jar.</span></figcaption></figure></section>
+<section id="from-readings-to-light-and-mist"><h2>From readings to light and mist</h2><p>Temperature sets the colour, light sets the brightness and humidity switches the mist. The steps are wide, so the ring only changes when something has clearly changed at the other end.</p><div class="scroll"><table>
+<thead><tr><th>Partner's reading</th><th>What the jar does</th></tr></thead>
+<tbody>
+<tr><td>Below 15 °C</td><td><i class="sw" style="background:rgb(0,0,150)"></i>Deep blue</td></tr>
+<tr><td>15–20 °C</td><td><i class="sw" style="background:rgb(0,0,255)"></i>Blue</td></tr>
+<tr><td>20–25 °C</td><td><i class="sw" style="background:rgb(0,255,0)"></i>Green</td></tr>
+<tr><td>25–30 °C</td><td><i class="sw" style="background:rgb(255,255,0)"></i>Yellow</td></tr>
+<tr><td>30 °C and up</td><td><i class="sw" style="background:rgb(255,0,0)"></i>Red</td></tr>
+<tr><td>Below 10 lux</td><td>Brightness 20 of 255</td></tr>
+<tr><td>1000 lux and up</td><td>Full brightness, with four steps in between</td></tr>
+<tr><td>Humidity reaches 70%</td><td>Mist on, until it drops below 65%</td></tr>
+</tbody></table></div>
+<p>The gap between 65% and 70% keeps the nebuliser from switching on and off when the humidity hovers around the threshold.</p><figure><img src="/assets/img/projects/telepathic-jar-built.jpg" alt="Both jars during assembly, one with its ring lit." width="1440" height="1079" loading="lazy"><figcaption><b>Figure 2.</b> <span>Both jars during assembly, one with its ring lit.</span></figcaption></figure></section>
+<section id="weather-mode"><h2>Weather mode</h2><p>A short press on the button switches the jar from its partner's sensors to the weather in a chosen city, fetched every ten minutes. Here the weather text picks the colour: blue for rain, grey for fog or haze, near-white for snow. Clear skies go from pale blue to amber as the temperature rises. Rain, snow, fog and haze turn the mist on.</p></section>
+<section id="when-the-connection-drops"><h2>When the connection drops</h2><p>The first version tried to reconnect the moment the link failed. The current one retries every seven seconds and reports on the ring: two red flashes when it can't reach the broker, one teal flash when it is back. Both jars need to be online at the same time. If the other one is switched off, the ring keeps the last colour it received.</p></section>
+  </article>
 </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap wrap--wide foot__inner">
-    <span>© 2026 Ziyuan Qu</span>
-    
-    <span class="foot__updated">updated 2026-11-26</span>
-  </div>
+  <span>Ziyuan Qu, <a href="mailto:ziyuan.qu@student.rmit.edu.au">ziyuan.qu@student.rmit.edu.au</a>. Last updated 29 December 2026.</span>
+  <button class="theme" type="button" hidden>Colours: auto</button>
 </footer>
 
-<script src="/assets/js/site.js?v=34c1764b" defer></script>
+<script src="/assets/js/site.js?v=ae239ead" defer></script>
+
 </body>
 </html>

@@ -37,12 +37,10 @@ CACHE = Path(__file__).resolve().parent / ".fontcache"
 IMG_DIR = ROOT / "assets" / "img"
 
 # 跟 main.css 的 token 保持一致
-BG      = (252, 251, 253)
-INK     = (26, 23, 32)
-MUTED   = (107, 100, 120)
-ACCENT  = (106, 61, 168)
-RULE    = (229, 226, 236)
-ON_DARK = (255, 255, 255)
+BG   = (255, 255, 255)
+INK  = (17, 17, 17)
+DIM  = (89, 89, 89)
+LINK = (10, 63, 196)
 
 UA_TTF = "Mozilla/5.0"   # 裸 UA → Google 返回 ttf
 
@@ -69,19 +67,6 @@ def ttf(family: str, weight: int) -> Path:
     return dest
 
 
-def tracked(draw, xy, text, font, fill, tracking=0.0):
-    """Pillow 没有字距控制，逐字画。tracking 单位是 px，可为负。"""
-    x, y = xy
-    for ch in text:
-        draw.text((x, y), ch, font=font, fill=fill)
-        x += draw.textlength(ch, font=font) + tracking
-    return x
-
-
-def text_width(draw, text, font, tracking=0.0):
-    return sum(draw.textlength(c, font=font) for c in text) + tracking * max(len(text) - 1, 0)
-
-
 def main() -> int:
     with (ROOT / "data" / "site.toml").open("rb") as f:
         site = tomllib.load(f)["site"]
@@ -94,63 +79,38 @@ def main() -> int:
     IMG_DIR.mkdir(parents=True, exist_ok=True)
 
     try:
-        f_name = ImageFont.truetype(str(ttf("Schibsted Grotesk", 700)), 92)
-        f_role = ImageFont.truetype(str(ttf("Figtree", 400)), 34)
-        f_mono = ImageFont.truetype(str(ttf("JetBrains Mono", 400)), 24)
-        f_mark = ImageFont.truetype(str(ttf("Schibsted Grotesk", 700)), 92)
+        bold, regular = str(ttf("B612", 700)), str(ttf("B612", 400))
     except Exception as exc:
         print(f"! 字体获取失败：{exc}", file=sys.stderr)
         return 1
 
-    # ---- og.png ----------------------------------------------------------
-    W, H, PAD, BAR = 1200, 630, 88, 14
+    # ---- og.png：和站点同一个版式，上姓名、下两行身份，网址画成链接 ----
+    W, H, PAD = 1200, 630, 90
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
 
-    # 左侧竖条，跟站点用直线做重音的语言一致
-    d.rectangle([0, 0, BAR, H], fill=ACCENT)
-
-    # 文字块整体垂直居中；域名那行只在填了 url 时才画，
-    # 否则底部会留一条没有内容的悬空细线。
-    lines = [l for l in (role, aff) if l]
-    block_h = 118 + 50 * len(lines) - (50 - 38 if lines else 0)
-    y = (H - block_h) // 2 - 10
-
-    tracked(d, (PAD + BAR, y), name, f_name, INK, tracking=-2.4)
-    y += 118
-    for line in lines:
-        d.text((PAD + BAR, y), line, font=f_role, fill=MUTED)
-        y += 50
-
+    f_name, f_text = ImageFont.truetype(bold, 84), ImageFont.truetype(regular, 34)
+    d.text((PAD - 5, 150), name, font=f_name, fill=INK)
+    y = 290
+    for line in (role, aff):
+        if line:
+            d.text((PAD, y), line, font=f_text, fill=DIM)
+            y += 52
     if url:
-        d.rectangle([PAD + BAR, H - PAD - 54, W - PAD, H - PAD - 53], fill=RULE)
-        tracked(d, (PAD + BAR, H - PAD - 34), url, f_mono, ACCENT, tracking=1.2)
+        d.rectangle([PAD, H - 170, W - PAD, H - 168], fill=INK)
+        d.text((PAD, H - 142), url, font=f_text, fill=LINK)
+        d.rectangle([PAD, H - 96, PAD + d.textlength(url, font=f_text), H - 94], fill=LINK)
 
     im.save(IMG_DIR / "og.png", optimize=True)
     print(f"✓ assets/img/og.png  {W}×{H}  "
           f"{(IMG_DIR / 'og.png').stat().st_size / 1024:.1f} KB")
 
-    # ---- apple-touch-icon.png -------------------------------------------
-    # 字号自适应：让首字母占画布宽度的 ~56%，四周留出呼吸空间；
-    # 垂直方向按实际墨迹外框（含 Q 这类下降部）居中，不靠基线估。
+    # ---- apple-touch-icon.png：黑底白字首字母，和 favicon 一致 ----------
     S = 180
     initials = "".join(w[0] for w in name.split()[:2]).upper() or "?"
-    icon = Image.new("RGB", (S, S), ACCENT)
-    di = ImageDraw.Draw(icon)
-
-    size, track = 80, -3
-    for _ in range(12):
-        f_icon = ImageFont.truetype(str(ttf("Schibsted Grotesk", 700)), size)
-        w = text_width(di, initials, f_icon, track)
-        if w <= S * 0.56:
-            break
-        size -= 3
-    f_icon = ImageFont.truetype(str(ttf("Schibsted Grotesk", 700)), size)
-
-    w = text_width(di, initials, f_icon, track)
-    bbox = di.textbbox((0, 0), initials, font=f_icon)
-    tracked(di, ((S - w) / 2, (S - (bbox[3] - bbox[1])) / 2 - bbox[1]),
-            initials, f_icon, ON_DARK, tracking=track)
+    icon = Image.new("RGB", (S, S), INK)
+    ImageDraw.Draw(icon).text((S / 2, S / 2), initials, font=ImageFont.truetype(bold, 76),
+                              fill=BG, anchor="mm")
     icon.save(IMG_DIR / "apple-touch-icon.png", optimize=True)
     print(f"✓ assets/img/apple-touch-icon.png  {S}×{S}  "
           f"{(IMG_DIR / 'apple-touch-icon.png').stat().st_size / 1024:.1f} KB")

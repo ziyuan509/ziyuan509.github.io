@@ -3,82 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOUCH IT! · Ziyuan Qu</title>
-<meta name="description" content="A passive accessory that moves the contact point off the screen so your hand stops hiding the target.">
+<title>TOUCH IT! - Ziyuan Qu</title>
+<meta name="description" content="An unpowered accessory for tapping and swiping a touchscreen from beside it, so your hand doesn&#x27;t cover the content.">
 <meta name="author" content="Ziyuan Qu">
-<meta property="og:title" content="TOUCH IT! · Ziyuan Qu">
-<meta property="og:description" content="A passive accessory that moves the contact point off the screen so your hand stops hiding the target.">
+<meta property="og:title" content="TOUCH IT! - Ziyuan Qu">
+<meta property="og:description" content="An unpowered accessory for tapping and swiping a touchscreen from beside it, so your hand doesn&#x27;t cover the content.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziyuan Qu">
 <link rel="canonical" href="https://ziyuanqu.dev/projects/touch-it.html">
 <meta property="og:url" content="https://ziyuanqu.dev/projects/touch-it.html">
-<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=1e66fc4d">
-<link rel="stylesheet" href="/assets/css/main.css?v=b7ee12cc">
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=348595e7">
+<link rel="stylesheet" href="/assets/css/main.css?v=576acbec">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="/index.html">Ziyuan Qu</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="nav__links" id="navlinks">
-      <a href="/index.html">about</a><a href="/publications.html">publications</a><a href="/projects.html" aria-current="page">projects</a><a href="/cv.html">cv</a>
-      <button class="theme-toggle" type="button" data-state="system" aria-label="Toggle theme"><span data-icon="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/></svg></span><span data-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span data-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 13.6A8.4 8.4 0 1 1 10.4 3.6a6.6 6.6 0 0 0 10 10Z"/></svg></span></button>
-    </div>
-  </div>
-</nav>
+<header class="top">
+  <p class="top__name"><a href="/index.html">Ziyuan Qu</a></p>
+  <nav aria-label="Site"><a href="/index.html">Home</a><a href="/publications.html">Publications</a><a href="/projects.html" aria-current="page">Projects</a><a href="/cv.html">CV</a></nav>
+</header>
 
 <main id="main">
-<div class="wrap wrap--wide">
-  <a class="pfloat" href="/projects.html" aria-label="Back to all projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Projects</span>
-  </a>
-  <p class="pback"><a href="/projects.html">← Projects</a></p>
-  <header class="phead">
-    <span class="label">Device · 2024 · Hardware · Software · UX</span>
+<div class="row doc">
+  <nav class="doc__nav" aria-label="On this page"><a href="/projects.html">← All projects</a><ul><li><a href="#what-occlusion-does-to-input">What occlusion does to input</a></li><li><a href="#electrode-geometry">Electrode geometry</a></li><li><a href="#ios-prototype">iOS prototype</a></li></ul></nav>
+  <article>
     <h1>TOUCH IT!</h1>
-    <p class="phead__lead">Metal tines, laid out like a kalimba, act as extended electrodes against a touchscreen. A tap or a
-swipe across them still registers, but the hand never crosses the display. No battery, no pairing,
-nothing to charge. The work became a CHI 2026 workshop paper.</p>
-    <div class="phead__foot"><span class="tag">Swift</span><span class="tag">Capacitive sensing</span><span class="tag">Mobile interaction</span></div>
+    <p>Metal tines, laid out like a kalimba, act as extended electrodes on a touchscreen. Taps and swipes across them still register, but the hand stays off the display. There is no battery and nothing to pair. The work became a <a href="/publications.html">CHI 2026 workshop paper</a>.</p>
     
-  </header>
-  <div class="phero reveal"><img src="/assets/img/projects/touch-it.jpg" alt=""></div>
-  <div class="facts reveal"><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M11.6 10.6V4.4a1.6 1.6 0 0 1 3.2 0v6.2"/><path d="M14.8 11V7.2a1.6 1.6 0 0 1 3.2 0v7.4a6 6 0 0 1-6 6h-1a5 5 0 0 1-3.6-1.5l-3-3.1a1.6 1.6 0 0 1 2.3-2.3l1.7 1.6"/></svg></span><span class="fact__label">Problem</span><span class="fact__value">Occlusion is an input error, not just a view one</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></span><span class="fact__label">Hardware</span><span class="fact__value">Linear electrodes on insulated PET, unpowered</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.4 4.6 12l4 3.6M15.4 8.4l4 3.6-4 3.6M13.6 5.4l-3.2 13.2"/></svg></span><span class="fact__label">Software</span><span class="fact__value">Swift / UIKit gesture prototype</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2"/><path d="M18.6 18.6a9.4 9.4 0 0 0 0-13.2"/></svg></span><span class="fact__label">Principle</span><span class="fact__value">Extending the capacitive contact off-screen</span></div></div>
-  <div class="psecs"><section class="psec reveal"><h2>Occlusion is an input problem</h2><div class="psec__body">The obvious cost of a finger on glass is that it hides what is underneath. The less obvious one is that
-it corrupts the input itself: a finger covering a key disturbs capacitive sensing, the detected centroid
-shifts, and the system resolves to the wrong target. That is why <em>bucket</em> comes out as
-<em>bucked</em> — k and l are adjacent, and the contact patch straddles both. Treating this as a display
-problem leads to bigger targets. Treating it as an input problem leads to moving the contact.</div></section><section class="psec reveal"><h2>Encoding direction in the electrode geometry</h2><div class="psec__body">A capacitive screen needs a fingertip-sized conductor on its surface, so the accessory supplies one —
-just not the finger. Several linear electrodes contact the glass while the hand rests off to the side,
-and their spacing and width do the work of encoding a gesture: sliding across tines of one pitch reads
-as a vertical swipe, across another as horizontal. The narrow segment sits under the finger, the wider
-one against the screen, with an insulating layer keeping the two touch surfaces from shorting into a
-single ambiguous blob.</div><figure class="psec__fig"><img src="/assets/img/projects/touch-it-mapping.jpg" alt="" loading="lazy"><figcaption>How the geometry maps to gestures, and which segment goes where.</figcaption></figure></section><section class="psec reveal"><h2>Disambiguating tap from drag, and the platform limit</h2><div class="psec__body">The iOS prototype is written in Swift on UIKit. Gesture recognition classifies the incoming signal into
-tap or swipe against a threshold, a cursor is drawn where the contact resolves, and a stored previous
-position carries the cursor across gestures so a swipe resumes where the last one ended rather than
-snapping back. The honest limit is the platform: a genuinely system-wide emulated pointer needs a
-jailbroken device, so the prototype demonstrates the interaction inside its own application rather than
-across iOS.</div><figure class="psec__fig"><img src="/assets/img/projects/touch-it-software.jpg" alt="" loading="lazy"><figcaption>The software prototype running against the physical accessory.</figcaption></figure></section></div>
-  <p class="pback pback--end"><a href="/projects.html">← All projects</a></p>
+    <div class="hero"><img src="/assets/img/projects/touch-it.jpg" alt="TOUCH IT!" width="1600" height="800"></div>
+    <table class="spec"><tbody><tr><th scope="row">Year</th><td>2024</td></tr><tr><th scope="row">Type</th><td>Device</td></tr><tr><th scope="row">My part</th><td>Hardware, software, UX</td></tr><tr><th scope="row">Hardware</th><td>Linear electrodes on insulated PET, unpowered</td></tr><tr><th scope="row">Software</th><td>Gesture prototype in Swift and UIKit</td></tr><tr><th scope="row">Principle</th><td>Moves the capacitive contact off the screen</td></tr></tbody></table>
+    <section id="what-occlusion-does-to-input"><h2>What occlusion does to input</h2><p>A finger on the glass hides what is under it. It also affects the input itself. The finger disturbs capacitive sensing, the detected centre point shifts, and the system can pick the wrong target, typically a neighbouring key. Enlarging the targets is the usual fix. This project moves the contact off the screen.</p></section>
+<section id="electrode-geometry"><h2>Electrode geometry</h2><p>A capacitive screen needs a conductor about the size of a fingertip on its surface. The accessory provides one, so the finger doesn't have to. Several linear electrodes rest on the glass, and the finger runs across their other ends beside the phone. Touching them in sequence moves the contact point, which the screen reads as a swipe. One piece handles vertical swipes and another horizontal ones. Each strip is narrow on the finger side and wide on the screen side, with an insulating PET sheet underneath.</p><figure><img src="/assets/img/projects/touch-it-mapping.jpg" alt="The two pieces on a phone, and which end of a strip goes where." width="1440" height="868" loading="lazy"><figcaption><b>Figure 1.</b> <span>The two pieces on a phone, and which end of a strip goes where.</span></figcaption></figure></section>
+<section id="ios-prototype"><h2>iOS prototype</h2><p>The prototype classifies the incoming signal as a tap or a swipe against a threshold and draws a cursor where the contact resolves. It stores the previous position, so a new swipe continues from where the last one ended. A system-wide pointer would need a jailbroken device, so the prototype only works inside its own app.</p><figure><img src="/assets/img/projects/touch-it-software.jpg" alt="The software prototype running with the physical accessory." width="1440" height="524" loading="lazy"><figcaption><b>Figure 2.</b> <span>The software prototype running with the physical accessory.</span></figcaption></figure></section>
+  </article>
 </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap wrap--wide foot__inner">
-    <span>© 2026 Ziyuan Qu</span>
-    
-    <span class="foot__updated">updated 2026-11-26</span>
-  </div>
+  <span>Ziyuan Qu, <a href="mailto:ziyuan.qu@student.rmit.edu.au">ziyuan.qu@student.rmit.edu.au</a>. Last updated 29 December 2026.</span>
+  <button class="theme" type="button" hidden>Colours: auto</button>
 </footer>
 
-<script src="/assets/js/site.js?v=34c1764b" defer></script>
+<script src="/assets/js/site.js?v=ae239ead" defer></script>
+
 </body>
 </html>

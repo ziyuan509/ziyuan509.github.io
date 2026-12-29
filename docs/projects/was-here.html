@@ -3,84 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Was Here: From Presence to Trace · Ziyuan Qu</title>
-<meta name="description" content="A projection installation that holds one motion signal constant and varies how it is represented four times.">
+<title>Was Here: From Presence to Trace - Ziyuan Qu</title>
+<meta name="description" content="A corridor projection that shows passers-by as a silhouette, a surveillance view, a disturbance and a stream of data.">
 <meta name="author" content="Ziyuan Qu">
-<meta property="og:title" content="Was Here: From Presence to Trace · Ziyuan Qu">
-<meta property="og:description" content="A projection installation that holds one motion signal constant and varies how it is represented four times.">
+<meta property="og:title" content="Was Here: From Presence to Trace - Ziyuan Qu">
+<meta property="og:description" content="A corridor projection that shows passers-by as a silhouette, a surveillance view, a disturbance and a stream of data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziyuan Qu">
 <link rel="canonical" href="https://ziyuanqu.dev/projects/was-here.html">
 <meta property="og:url" content="https://ziyuanqu.dev/projects/was-here.html">
-<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta property="og:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png">
+<meta name="twitter:image" content="https://ziyuanqu.dev/assets/img/og.png?v=8f3ae662">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=1e66fc4d">
-<link rel="stylesheet" href="/assets/css/main.css?v=b7ee12cc">
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=348595e7">
+<link rel="stylesheet" href="/assets/css/main.css?v=576acbec">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="nav__brand" href="/index.html">Ziyuan Qu</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="nav__links" id="navlinks">
-      <a href="/index.html">about</a><a href="/publications.html">publications</a><a href="/projects.html" aria-current="page">projects</a><a href="/cv.html">cv</a>
-      <button class="theme-toggle" type="button" data-state="system" aria-label="Toggle theme"><span data-icon="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20h7.2M12 16.6V20"/></svg></span><span data-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span><span data-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 13.6A8.4 8.4 0 1 1 10.4 3.6a6.6 6.6 0 0 0 10 10Z"/></svg></span></button>
-    </div>
-  </div>
-</nav>
+<header class="top">
+  <p class="top__name"><a href="/index.html">Ziyuan Qu</a></p>
+  <nav aria-label="Site"><a href="/index.html">Home</a><a href="/publications.html">Publications</a><a href="/projects.html" aria-current="page">Projects</a><a href="/cv.html">CV</a></nav>
+</header>
 
 <main id="main">
-<div class="wrap wrap--wide">
-  <a class="pfloat" href="/projects.html" aria-label="Back to all projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Projects</span>
-  </a>
-  <p class="pback"><a href="/projects.html">← Projects</a></p>
-  <header class="phead">
-    <span class="label">Installation · 2025 · Concept · Algorithms · Fabrication</span>
+<div class="row doc">
+  <nav class="doc__nav" aria-label="On this page"><a href="/projects.html">← All projects</a><ul><li><a href="#the-four-frames">The four frames</a></li><li><a href="#detection">Detection</a></li><li><a href="#placement">Placement</a></li><li><a href="#passive-interaction">Passive interaction</a></li></ul></nav>
+  <article>
     <h1>Was Here: From Presence to Trace</h1>
-    <p class="phead__lead">An interactive projection installation in a corridor at RMIT that people walk through rather than stop
-in. Four adjacent frames read the same motion signal and represent it four different ways — a live
-silhouette, a data trail, a mark on the environment, and an anonymous flow. Watching them left to right
-is watching a person be progressively abstracted by the system that noticed them.</p>
-    <div class="phead__foot"><span class="tag">Projection</span><span class="tag">Computer vision</span><span class="tag">Passive interaction</span></div>
-    
-  </header>
-  <div class="phero reveal"><img src="/assets/img/projects/was-here.jpg" alt=""></div>
-  <div class="facts reveal"><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2"/><path d="M18.6 18.6a9.4 9.4 0 0 0 0-13.2"/></svg></span><span class="fact__label">Input</span><span class="fact__value">Camera motion capture, single shared signal</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 8.4 4.4-8.4 4.4-8.4-4.4L12 3.2Z"/><path d="m3.6 12 8.4 4.4 8.4-4.4M3.6 16.4 12 20.8l8.4-4.4"/></svg></span><span class="fact__label">Output</span><span class="fact__value">Four representations of that one signal</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M11.6 10.6V4.4a1.6 1.6 0 0 1 3.2 0v6.2"/><path d="M14.8 11V7.2a1.6 1.6 0 0 1 3.2 0v7.4a6 6 0 0 1-6 6h-1a5 5 0 0 1-3.6-1.5l-3-3.1a1.6 1.6 0 0 1 2.3-2.3l1.7 1.6"/></svg></span><span class="fact__label">Consent</span><span class="fact__value">Passive — no dwell, no trigger, no opt-in</span></div><div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span><span class="fact__label">Setting</span><span class="fact__value">A through-route, not a destination</span></div></div>
-  <div class="psecs"><section class="psec reveal"><h2>Holding the input constant, varying the representation</h2><div class="psec__body">The design move is a controlled comparison. All four frames consume the same camera-derived motion
-signal; what changes between them is only how that signal is rendered. The first is indexical — a
-silhouette that maps one-to-one onto the body and fades after a few seconds. The second abstracts to
-trajectory: the person becomes a trail. The third records an effect on the environment that persists
-after the person has gone. The fourth aggregates, and the individual stops being recoverable at all.
-<br><br>
-Because the input never changes, the difference a viewer feels between frame one and frame four is
-attributable entirely to representation. That is the argument the piece is making: how a system chooses
-to depict you determines whether you remain a person in it.</div><figure class="psec__fig"><img src="/assets/img/projects/was-here-frames.jpg" alt="" loading="lazy"><figcaption>The four frames. Same signal, four levels of abstraction.</figcaption></figure></section><section class="psec reveal"><h2>Designing for walking pace</h2><div class="psec__body">In a corridor nobody stops, so latency — not resolution — set the constraints. A silhouette is only
-legible as <em>yours</em> if it appears while you are still in front of the frame; a few hundred
-milliseconds late and it reads as someone else's. That pushed the projector above the window for throw
-distance and put the camera at the base of the second window, capturing at walking height rather than
-overhead, so the detection region matched the strip of floor a person actually crosses.</div><figure class="psec__fig"><img src="/assets/img/projects/was-here-plan.jpg" alt="" loading="lazy"><figcaption>Projector and camera placement, with the capture and projection volumes mapped onto the site.</figcaption></figure></section><section class="psec reveal"><h2>Passive interaction and the question of consent</h2><div class="psec__body">Nothing here asks permission. That is deliberate and uncomfortable in the way it is meant to be: the
-piece reproduces the condition it is about, which is being sensed by infrastructure you did not opt
-into. The four frames give that condition a legible shape — you can watch yourself become a silhouette,
-then a trail, then a statistic, in the time it takes to walk past.</div></section></div>
-  <p class="pback pback--end"><a href="/projects.html">← All projects</a></p>
+    <p>An interactive projection in a corridor at RMIT. Cameras pick up people as they walk through, and four frames show their presence in four stages, from a recognisable outline to an anonymous stream of data.</p>
+    <p><a href="https://github.com/ziyuan509/S1_STUDIO">Source code (GitHub)</a></p>
+    <div class="hero"><img src="/assets/img/projects/was-here.jpg" alt="Was Here: From Presence to Trace" width="1800" height="1307"></div>
+    <table class="spec"><tbody><tr><th scope="row">Year</th><td>2025</td></tr><tr><th scope="row">Type</th><td>Installation</td></tr><tr><th scope="row">My part</th><td>Concept, algorithms, fabrication</td></tr><tr><th scope="row">Cameras</th><td>Two USB webcams at 640 × 480</td></tr><tr><th scope="row">Detection</th><td>YOLOv8n-seg, person class only, confidence 0.25</td></tr><tr><th scope="row">Transport</th><td>NDI for video, OSC for the person count</td></tr><tr><th scope="row">Rendering</th><td>TouchDesigner</td></tr></tbody></table>
+    <section id="the-four-frames"><h2>The four frames</h2><p>Frame 1 projects the silhouette of whoever is walking past. It stays for a few seconds and fades. Frame 2 is a surveillance view, with red motion lines and white rectangles following the body. Frame 3 is a point cloud of the corridor that shifts and ripples when someone passes. Frame 4 is a stream of data pouring out of a wall vent. It responds to how many people there are and no longer to who they are.</p><figure><img src="/assets/img/projects/was-here-frames.jpg" alt="The frames, numbered from right to left: 1 silhouette, 2 surveillance view, 3 point cloud, 4 data stream." width="1440" height="633" loading="lazy"><figcaption><b>Figure 1.</b> <span>The frames, numbered from right to left: 1 silhouette, 2 surveillance view, 3 point cloud, 4 data stream.</span></figcaption></figure></section>
+<section id="detection"><h2>Detection</h2><p>A Python script segments people in the first camera's image and sends the result to TouchDesigner. The silhouette goes out as an NDI video stream and the person count as an OSC message. The loop is capped at 15 frames per second and the model runs on every third frame to keep the CPU load down. When several people are in view, only the one detected with the highest confidence becomes the silhouette, while the count includes everyone.</p><figure><pre><code>for i in detected_person_indices_cam1:
+    if boxes1.conf[i].item() &gt; highest_conf:
+        highest_conf = boxes1.conf[i].item()
+        highest_conf_person_idx = i</code></pre><figcaption><b>Listing 1.</b> silhouette_stream.py, choosing whose silhouette is shown.</figcaption></figure></section>
+<section id="placement"><h2>Placement</h2><p>The first camera sits at the bottom of a window and records people from the side. The second hangs under the second-floor glass walkway and streams a view from above. The projector is at the top of a window and throws across the corridor.</p><figure><img src="/assets/img/projects/was-here-plan.jpg" alt="Camera and projector positions, with their fields of view." width="1440" height="810" loading="lazy"><figcaption><b>Figure 2.</b> <span>Camera and projector positions, with their fields of view.</span></figcaption></figure></section>
+<section id="passive-interaction"><h2>Passive interaction</h2><p>The corridor links the main campus to the Alumni Courtyard, and people rarely stop in it. So nobody has to stop, touch or start anything. The frames respond to walking. The piece asks whether passing through a place already counts as being present there.</p></section>
+  </article>
 </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap wrap--wide foot__inner">
-    <span>© 2026 Ziyuan Qu</span>
-    
-    <span class="foot__updated">updated 2026-11-26</span>
-  </div>
+  <span>Ziyuan Qu, <a href="mailto:ziyuan.qu@student.rmit.edu.au">ziyuan.qu@student.rmit.edu.au</a>. Last updated 29 December 2026.</span>
+  <button class="theme" type="button" hidden>Colours: auto</button>
 </footer>
 
-<script src="/assets/js/site.js?v=34c1764b" defer></script>
+<script src="/assets/js/site.js?v=ae239ead" defer></script>
+
 </body>
 </html>

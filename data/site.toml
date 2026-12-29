@@ -22,15 +22,15 @@ photo       = "assets/img/profile.jpg"          # ⚠ 放一张方形照片到�
 base_url    = ""
 url         = "https://ziyuanqu.dev"
 
-description = "Ziyuan Qu — HCI and interaction design researcher at RMIT University, working on affective interaction, immersive systems, and playful embodied experiences."
+description = "Ziyuan Qu, HCI and interaction design researcher at RMIT University, working on affective interaction, immersive systems, and playful embodied experiences."
 
 # 页脚那行小字。留空则整段不渲染（现在就是留空）。
 footer_note = ""
 
 # 首页自我介绍，一段一条，支持行内 HTML
 bio = [
-  "Master's student in Design Innovation and Technology at <a href=\"https://www.rmit.edu.au\">RMIT University</a>, Melbourne, currently visiting Monash University's <a href=\"https://exertiongameslab.org\">Exertion Games Lab</a>. I also go by Bryce.",
-  "I study embodied interaction and extended reality — specifically, <strong>how people adapt their movement and bodily strategies when interactive environments change</strong>. The longer version is below.",
+  "I'm a Master's student in Design Innovation and Technology at <a href=\"https://www.rmit.edu.au\">RMIT University</a> in Melbourne, currently visiting Monash University's <a href=\"https://exertiongameslab.org\">Exertion Games Lab</a>. I also go by Bryce.",
+  "I study embodied interaction and extended reality, specifically how people adapt their movement and bodily strategies when interactive environments change.",
 ]
 
 # ⚠ Google Scholar 你还没给我。建好个人主页后取消下面这行注释填上即可：
@@ -48,31 +48,28 @@ social = [
 
 # ── Research Interests ─────────────────────────────────────
 # 首页 bio 下面的独立一段。留空则整块不渲染。
-# 注意：这段和 bio 第二段主题重叠，加粗刻意错开——
-# bio 里强调研究问题，这里强调研究领域，扫读时信息互补而不是重复。
 research_interests = """
-My research explores <strong>embodied interaction, extended reality, and wearable and ubiquitous sensing</strong>. I am particularly interested in how people adapt their movement and bodily strategies when the relationship between their actions and interactive environments changes. Building on this, I explore how sensing, haptics, and physical–digital interfaces can make interactive systems more responsive to users' behavior and bodily states. More broadly, I aim to design and study human-centered technologies that connect perception, action, and the physical environment across immersive and everyday contexts.
+My research explores embodied interaction, extended reality, and wearable and ubiquitous sensing. I am particularly interested in how people adapt their movement and bodily strategies when the relationship between their actions and interactive environments changes. Building on this, I explore how sensing, haptics, and physical–digital interfaces can make interactive systems more responsive to users' behavior and bodily states. More broadly, I aim to design and study human-centered technologies that connect perception, action, and the physical environment across immersive and everyday contexts.
 """
 
 # ── 首页 News ───────────────────────────────────────────────
-# ⚠ 两篇论文的具体月份我不知道，按实际发表/接收时间改。
 
 [[news]]
-date = "2026.07"
-text = "Joined the <a href=\"https://exertiongameslab.org\">Exertion Games Lab</a> at Monash University as a visiting student."
+date = "Oct 2026"
+text = "<em>From One-Time Choices to Future Behavior</em> is published in the UbiComp 2026 companion proceedings (<a href=\"https://doi.org/10.1145/3798063.3837404\">ACM Digital Library</a>)."
 
 [[news]]
-date = "2026"
-text = "<em>Mapping the Landscape of Affective Extended Reality</em> received an <strong>Honorable Mention</strong> at CHI '26."
+date = "Jul 2026"
+text = "Joined the <a href=\"https://exertiongameslab.org\">Exertion Games Lab</a> at Monash University as a visiting researcher."
 
 [[news]]
-date = "2026"
-text = "<em>From One-Time Choices to Future Behavior</em> appeared at UbiComp '26 Companion in Shanghai."
+date = "Apr 2026"
+text = "<em>Mapping the Landscape of Affective Extended Reality</em> received an Honorable Mention at CHI 2026."
 
 [[news]]
-date = "2026.01"
-text = "Started a visiting semester in Game Design and Development at Aalto University, Helsinki."
+date = "Jan 2026"
+text = "Started an exchange semester in Game Design and Development at Aalto University, Helsinki."
 
 [[news]]
-date = "2025.10"
+date = "Oct 2025"
 text = "Began <em>Dissonant Affect</em>, an independent project on immersive affective news and media bias cognition."
