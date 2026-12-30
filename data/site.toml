@@ -15,7 +15,7 @@ pronouns    = "he/his"
 role        = "Master of Design Innovation and Technology"
 affiliation = "RMIT University"
 affiliation_url = "https://www.rmit.edu.au"
-email       = "ziyuan.qu@student.rmit.edu.au"
+email       = "ziyuan.qu@monash.edu"
 location    = "Melbourne, Australia"
 photo       = "assets/img/profile.jpg"          # ⚠ 放一张方形照片到这个路径
 
@@ -39,7 +39,7 @@ bio = [
 # 注意 ORCID 用的是公开地址（orcid.org/<你的ID>），
 # 不是你发我的那个带 my-orcid?orcid= 的登录后编辑地址——那个别人打不开。
 social = [
-  { kind = "email",    url = "mailto:ziyuan.qu@student.rmit.edu.au" },
+  { kind = "email",    url = "mailto:ziyuan.qu@monash.edu" },
   { kind = "orcid",    url = "https://orcid.org/0009-0000-7714-9784" },
   { kind = "github",   url = "https://github.com/ziyuan509" },
   { kind = "linkedin",  url = "https://www.linkedin.com/in/ziyuan-qu-2a1654360/" },
